@@ -1,0 +1,261 @@
+include "host.kdl"
+include "noctalia.kdl"
+
+spawn-at-startup "noctalia"
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+cursor {
+    xcursor-theme "WinSur-white"
+}
+
+xwayland-satellite {
+    path "xwayland-satellite"
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+    // disable-direct-scanout
+}
+
+recent-windows {
+    // off
+    debounce-ms 750
+    open-delay-ms 0
+
+    previews {
+      max-height 700
+      max-scale 0.8
+    }
+
+    binds {
+        Alt+Tab         { next-window     scope="workspace"; }
+        Alt+Shift+Tab   { previous-window scope="workspace"; }
+    }
+}
+
+switch-events {
+    lid-close {
+        spawn "noctalia" "msg" "session" "lock-and-suspend"
+    }
+}
+
+input {
+    focus-follows-mouse max-scroll-amount="40%"
+    warp-mouse-to-focus mode="center-xy"
+
+    mod-key "Alt"
+    mod-key-nested "Super"
+
+    mouse {
+        accel-speed -0.6
+        accel-profile "flat"
+    }
+
+    keyboard {
+        repeat-delay 250
+        repeat-rate 35 
+        numlock
+    }
+}
+
+layout {
+    background-color "#000000"
+    gaps 10
+
+    focus-ring {
+        off
+    }
+
+    shadow {
+        on
+        softness 25
+        spread 4
+        draw-behind-window true
+        color "#000000a0"
+        inactive-color "#000000a0"
+    }
+
+    // struts {
+    //     left 10
+    //     right 10
+    //     top 4
+    //     bottom 4
+    // }
+}
+
+overview {
+    zoom 0.65
+
+    backdrop-color "#091516"
+    workspace-shadow {
+        // off
+        softness 70
+        spread 20
+        offset x=0 y=0
+        color "#00000090"
+    }
+}
+
+binds {
+    // #" ⏻   Session"
+    F1 hotkey-overlay-title="󰋗  This Keybind Sheet" { spawn-sh "noctalia msg panel-toggle blackbartblues/keymap:panel && noctalia msg plugin blackbartblues/keymap:panel all view-list"; }
+    Super+N hotkey-overlay-title="  Start Noctalia" { spawn "noctalia" "ipc" "call" "launcher" "toggle"; }
+    Ctrl+Alt+Shift+N hotkey-overlay-title="󰈸  Quit Niri" { quit; }
+    Super+L hotkey-overlay-title="  Lock Session" { spawn "noctalia" "msg" "session" "lock"; }
+
+    // #"    Noctalia"
+    Super+Return hotkey-overlay-title="󱓞  Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Super+R hotkey-overlay-title="󱓞  Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Super+S hotkey-overlay-title="󰄀  Screenshot" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+    Super+Shift+S hotkey-overlay-title="󱣛  Screenshot Region" { spawn "noctalia" "msg" "screenshot-region"; }
+    Super+Ctrl+Shift+S hotkey-overlay-title="󰍣  Screenshot Toolkit" { spawn "noctalia" "msg" "plugin" "alexander/screen-toolkit:service" "all" "toggle"; }
+    Super+G hotkey-overlay-title="  Color Picker" { spawn "noctalia" "msg" "panel-toggle" "oldirtty/color_picker:panel"; }
+    Super+P hotkey-overlay-title="  Pomodoro" { spawn "noctalia" "msg" "panel-toggle" "thepunkoff/posuperoro:panel"; }
+    Super+V hotkey-overlay-title="  Clipboard" { spawn "noctalia" "msg" "panel-open" "clipboard"; }
+    Super+Slash hotkey-overlay-title="󰱱  Emoji Selector" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/emo "; }
+    XF86Calculator hotkey-overlay-title="󰿉  Calculator" { spawn "noctalia" "msg" "panel-toggle" "launcher" "/calc "; }
+
+    // #"    Windows"
+    Super+W hotkey-overlay-title="󰅚  Close Window" { close-window; }
+    Alt+F4 hotkey-overlay-title="󰅚  Close Window" { close-window; }
+    Super+F hotkey-overlay-title="  Maximize" { maximize-column; }
+    Super+F11 hotkey-overlay-title="  Fullscreen" { fullscreen-window; }
+    Super+Shift+F11 hotkey-overlay-title="  Windowed Fullscreen" { toggle-windowed-fullscreen; }
+    Super+Shift+F hotkey-overlay-title="  Toggle floating" { toggle-window-floating; }
+    Super+Shift+C hotkey-overlay-title="  Center window" { center-window; }
+
+    // #" 󱣰   Navigation"
+    Super+Tab hotkey-overlay-title="󰀻  Overview" { toggle-overview; }
+    
+    Super+Left hotkey-overlay-title="󰌒  Focus Left" { focus-column-left-or-last; }
+    Super+Right hotkey-overlay-title="󰌒  Focus Right" { focus-column-right-or-first; }
+    Super+Up hotkey-overlay-title="󰌒  Focus Up" { focus-window-or-workspace-up; }
+    Super+Down hotkey-overlay-title="󰌒  Focus Down" { focus-window-or-workspace-down; }
+
+    Super+Shift+Left hotkey-overlay-title="  Move Left" { move-column-left; }
+    Super+Shift+Right hotkey-overlay-title="  Move Right" { move-column-right; }
+    Super+Shift+Up hotkey-overlay-title="  Move Up" { move-window-up-or-to-workspace-up; }
+    Super+Shift+Down hotkey-overlay-title="  Move Down" { move-window-down-or-to-workspace-down; }
+
+    Super+Ctrl+Left hotkey-overlay-title="  Consume/Expel Left" { consume-or-expel-window-left; }
+    Super+Ctrl+Right hotkey-overlay-title="  Consume/Expel Right" { consume-or-expel-window-right; }
+    Super+Ctrl+Up hotkey-overlay-title="󱞽  Consume" { consume-window-into-column; }
+    Super+Ctrl+Down hotkey-overlay-title="󱞡  Expel" { expel-window-from-column; }
+
+    Super+Shift+WheelScrollDown hotkey-overlay-title="  Next column" { focus-column-right; }
+    Super+Shift+WheelScrollUp hotkey-overlay-title="  Previous column" { focus-column-left; }
+
+    // #" 󰉓   Workspaces"
+    Super+1 hotkey-overlay-title="  Workspace 1" { focus-workspace 1; }
+    Super+2 hotkey-overlay-title="  Workspace 2" { focus-workspace 2; }
+    Super+3 hotkey-overlay-title="  Workspace 3" { focus-workspace 3; }
+    Super+4 hotkey-overlay-title="  Workspace 4" { focus-workspace 4; }
+    Super+5 hotkey-overlay-title="  Workspace 5" { focus-workspace 5; }
+    Super+6 hotkey-overlay-title="  Workspace 6" { focus-workspace 6; }
+    Super+7 hotkey-overlay-title="  Workspace 7" { focus-workspace 7; }
+    Super+8 hotkey-overlay-title="  Workspace 8" { focus-workspace 8; }
+    Super+9 hotkey-overlay-title="  Workspace 9" { focus-workspace 9; }
+    
+    Super+Shift+1 hotkey-overlay-title="󰉒  Move to Workspace 1" { move-window-to-workspace 1; }
+    Super+Shift+2 hotkey-overlay-title="󰉒  Move to Workspace 2" { move-window-to-workspace 2; }
+    Super+Shift+3 hotkey-overlay-title="󰉒  Move to Workspace 3" { move-window-to-workspace 3; }
+    Super+Shift+4 hotkey-overlay-title="󰉒  Move to Workspace 4" { move-window-to-workspace 4; }
+    Super+Shift+5 hotkey-overlay-title="󰉒  Move to Workspace 5" { move-window-to-workspace 5; }
+    Super+Shift+6 hotkey-overlay-title="󰉒  Move to Workspace 6" { move-window-to-workspace 6; }
+    Super+Shift+7 hotkey-overlay-title="󰉒  Move to Workspace 7" { move-window-to-workspace 7; }
+    Super+Shift+8 hotkey-overlay-title="󰉒  Move to Workspace 8" { move-window-to-workspace 8; }
+    Super+Shift+9 hotkey-overlay-title="󰉒  Move to Workspace 9" { move-window-to-workspace 9; }
+
+    Super+WheelScrollDown hotkey-overlay-title="󱧮  Next workspace" { focus-workspace-down; }
+    Super+WheelScrollUp hotkey-overlay-title="󱧪  Previous workspace" { focus-workspace-up; }
+
+    // #" 󱃻   Applications"
+    Super+T hotkey-overlay-title="  Open Terminal" { spawn "ghostty"; }
+    Super+Z hotkey-overlay-title="󰖟  Open Zen" { spawn "zen"; }
+    Super+D hotkey-overlay-title="  Open Discord" { spawn "discord"; }
+    Super+C hotkey-overlay-title="  Open VS Code" { spawn "code"; }
+    Super+E hotkey-overlay-title="  Open Explorer" { spawn "nautilus"; }
+    Super+M hotkey-overlay-title="󰝚  Open Riff" { spawn "flatpak" "run" "dev.diegovsky.Riff"; }
+
+    // #"    Media"
+    Super+XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="󰽟  Switch Output: Monitor" { spawn "set-speaker" "alsa_output.pci-0000_01_00.1.hdmi-stereo-extra1"; }
+    Super+XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="󰋎  Switch Output: Headset" { spawn "set-speaker" "alsa_output.usb-HP__Inc_HyperX_Cloud_II_Wireless_0-00.analog-stereo"; }
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="  Volume Up" { spawn "noctalia" "msg" "volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="  Volume Down" { spawn "noctalia" "msg" "volume-down"; }
+    XF86AudioMute allow-when-locked=true hotkey-overlay-title="  Mute/Unmute" { spawn "noctalia" "msg" "volume-mute"; }
+    XF86AudioPlay allow-when-locked=true hotkey-overlay-title="󰐎  Play/Pause" { spawn-sh "playerctl play-pause"; }
+    XF86AudioNext allow-when-locked=true hotkey-overlay-title="󰒭  Next Track" { spawn-sh "playerctl next"; }
+    XF86AudioPrev allow-when-locked=true hotkey-overlay-title="󰒮  Previous Track" { spawn-sh "playerctl previous"; }
+
+    // #" 󰗢   Other"
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="󰃠 Increase Bridghtness" { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="󰃞  Decrease Brightness" { spawn "noctalia" "msg" "brightness-down"; }
+}
+
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
+
+window-rule {
+  match is-floating=true
+
+  shadow {
+    softness 35
+    spread 6
+    color "#00000094"
+    inactive-color "#00000094"
+  }
+}
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+
+    open-floating true
+
+    default-column-width {
+        fixed 1080
+    }
+
+    default-window-height {
+        fixed 920
+    }
+}
+
+window-rule {
+    match app-id="com.gabm.satty"
+
+    default-column-width { proportion 0.8; }
+    default-window-height { proportion 0.7; }
+    open-floating true
+}
+
+window-rule {
+    match app-id="Godot"
+    match app-id="dev.diegovsky.Riff"
+    match app-id="modrinth-app-wrapped"
+    match app-id="steam"
+
+    open-maximized true
+}
+
+window-rule {
+    match title="Steam Big Picture Mode"
+    match app-id="com-nuvio-app-MainKt"
+
+    draw-border-with-background false
+    open-fullscreen true
+}
+
+window-rule {
+    match app-id="qemu"
+    match app-id=".qemu-system-x86_64-wrapped"
+
+    draw-border-with-background false
+    open-maximized-to-edges true
+}

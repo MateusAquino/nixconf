@@ -1,0 +1,139 @@
+[
+  {
+    "key": "ctrl+alt+enter",
+    "command": "-editor.action.replaceAll",
+    "when": "editorFocus && findWidgetVisible",
+  },
+  {
+    "key": "ctrl+alt+enter",
+    "command": "-search.action.replaceAll",
+    "when": "replaceActive && searchViewletVisible && !findWidgetVisible",
+  },
+  {
+    "key": "ctrl+alt+enter",
+    "command": "editor.action.joinLines",
+  },
+  {
+    "key": "ctrl+shift+d",
+    "command": "-workbench.view.debug",
+    "when": "viewContainer.workbench.view.debug.enabled",
+  },
+  {
+    "key": "ctrl+shift+d",
+    "command": "editor.action.deleteLines",
+    "when": "textInputFocus && !editorReadonly",
+  },
+  {
+    "key": "ctrl+shift+k",
+    "command": "-editor.action.deleteLines",
+    "when": "textInputFocus && !editorReadonly",
+  },
+  {
+    "key": "ctrl+k shift+u",
+    "command": "editor.action.transformToUppercase",
+  },
+  {
+    "key": "ctrl+k shift+l",
+    "command": "editor.action.transformToLowercase",
+  },
+  {
+    "key": "ctrl+k shift+t",
+    "command": "editor.action.transformToTitlecase",
+  },
+  {
+    "key": "ctrl+k shift+s",
+    "command": "editor.action.transformToSnakecase",
+  },
+  {
+    "key": "ctrl+k o",
+    "command": "-workbench.action.files.showOpenedFileInNewWindow",
+    "when": "emptyWorkspaceSupport",
+  },
+  {
+    "key": "ctrl+k o",
+    "command": "workbench.action.closeOtherEditors",
+  },
+  {
+    "key": "ctrl+shift+numpad_add",
+    "command": "editor.emmet.action.incrementNumberByOne",
+  },
+  {
+    "key": "ctrl+shift+numpad_subtract",
+    "command": "editor.emmet.action.decrementNumberByOne",
+  },
+  {
+    "key": "ctrl+shift+numpad_multiply",
+    "command": "editor.emmet.action.evaluateMathExpression",
+  },
+  {
+    "key": "ctrl+shift+numpad_divide",
+    "command": "editor.emmet.action.expandAbbreviation",
+  },
+  {
+    "key": "tab",
+    "command": "-editor.emmet.action.expandAbbreviation",
+    "when": "config.emmet.triggerExpansionOnTab && editorTextFocus && !editorReadonly && !editorTabMovesFocus",
+  },
+  {
+    "key": "ctrl+shift+s",
+    "command": "-workbench.action.files.saveAs",
+  },
+  {
+    "key": "ctrl+shift+s",
+    "command": "editor.action.sortLinesAscending",
+  },
+  {
+    "key": "ctrl+k down",
+    "command": "workbench.action.terminal.focus",
+  },
+  {
+    "key": "ctrl+down",
+    "command": "-workbench.action.terminal.focus",
+    "when": "accessibilityModeEnabled && accessibleViewOnLastLine && terminalHasBeenCreated && accessibleViewCurrentProviderId == 'terminal' || accessibilityModeEnabled && accessibleViewOnLastLine && terminalProcessSupported && accessibleViewCurrentProviderId == 'terminal'",
+  },
+  {
+    "key": "ctrl+k up",
+    "command": "workbench.action.focusActiveEditorGroup",
+  },
+  {
+    "key": "ctrl+g",
+    "command": "inlineChat.start",
+    "when": "editorFocus && inlineChatHasProvider && inlineChatPossible && !editorReadonly",
+  },
+  {
+    "key": "ctrl+i",
+    "command": "-inlineChat.start",
+    "when": "editorFocus && inlineChatHasProvider && inlineChatPossible && !editorReadonly",
+  },
+  {
+    "key": "ctrl+g",
+    "command": "workbench.action.terminal.chat.start",
+    "when": "terminalChatAgentRegistered && terminalFocusInAny && terminalHasBeenCreated || terminalChatAgentRegistered && terminalFocusInAny && terminalProcessSupported",
+  },
+  {
+    "key": "ctrl+i",
+    "command": "-workbench.action.terminal.chat.start",
+    "when": "terminalChatAgentRegistered && terminalFocusInAny && terminalHasBeenCreated || terminalChatAgentRegistered && terminalFocusInAny && terminalProcessSupported",
+  },
+  { "key": "ctrl+m", "command": "-editor.action.toggleTabFocusMode" },
+  {
+    "key": "ctrl+f",
+    "command": "-workbench.action.terminal.focusFind",
+    "when": "terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported",
+  },
+  {
+    "key": "ctrl+shift+f",
+    "command": "workbench.action.terminal.focusFind",
+    "when": "terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported",
+  },
+  {
+    "key": "shift+up",
+    "command": "workbench.action.terminal.scrollUp",
+    "when": "terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported",
+  },
+  {
+    "key": "shift+down",
+    "command": "workbench.action.terminal.scrollDown",
+    "when": "terminalFindFocused && terminalHasBeenCreated || terminalFindFocused && terminalProcessSupported || terminalFocusInAny && terminalHasBeenCreated || terminalFocusInAny && terminalProcessSupported",
+  },
+]

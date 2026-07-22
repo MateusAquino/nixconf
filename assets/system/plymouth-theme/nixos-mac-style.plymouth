@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=mac
+Description=A modified version of Apple Mac Plymouth theme for NixOS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/nixos-mac-style
+ScriptFile=/usr/share/plymouth/themes/nixos-mac-style/nixos-mac-style.script

@@ -1,0 +1,1666 @@
+[accessibility]
+ui_scale = 1.0500000081956387
+
+[audio]
+enable_overdrive = true
+enable_sounds = true
+
+[bar]
+order = [ "default", "top", "right", "bot" ]
+
+    [bar.bot]
+    background_opacity = 0.84999998100101948
+    center = []
+    enabled = true
+    end = []
+    margin_ends = 0
+    position = "bottom"
+    radius = 80
+    radius_bottom_left = 0
+    radius_bottom_right = 0
+    start = []
+    thickness = 12
+
+        [bar.bot.dead_zone.actions]
+        left = "dock-toggle"
+
+    [bar.default]
+    background_opacity = 0.84999998100101948
+    center = [
+        "custom_button_3",
+        "custom_button_4",
+        "clipboard",
+        "todo",
+        "notifications",
+        "bluetooth",
+        "battery",
+        "recorder",
+        "screenshot"
+    ]
+    end = [ "privacy", "group:g1", "clock" ]
+    margin_ends = 0
+    padding = 16
+    position = "left"
+    scale = 1.7500000186264515
+    start = [ "session", "workspaces", "media", "active_window" ]
+    thickness = 61
+    widget_spacing = 14
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "custom_button_2", "tray", "brightness", "volume", "network", "nix-monitor" ]
+        opacity = 0.0
+        padding = 12.0
+
+    [bar.right]
+    background_opacity = 0.84999998100101948
+    center = []
+    enabled = true
+    end = []
+    margin_ends = 0
+    position = "right"
+    radius = 80
+    radius_bottom_right = 0
+    radius_top_right = 0
+    start = []
+    thickness = 12
+
+        [bar.right.dead_zone.actions]
+        left = "panel-open control-center notifications"
+
+    [bar.top]
+    background_opacity = 0.84999998100101948
+    center = []
+    enabled = true
+    end = []
+    margin_ends = 0
+    radius = 80
+    radius_top_left = 0
+    radius_top_right = 0
+    start = []
+    thickness = 12
+
+        [bar.top.dead_zone.actions]
+        left = "panel-open control-center system"
+
+[brightness]
+enable_ddcutil = true
+
+[calendar]
+enabled = true
+refresh_minutes = 60
+
+    [calendar.account.personal_google]
+    type = "google"
+
+    [calendar.reminders]
+    enabled = false
+
+[control_center]
+hidden_tabs = []
+show_shortcut_labels = false
+
+    [control_center.calendar]
+    show_events_card = false
+    show_week_numbers = true
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "mic_mute"
+
+    [[control_center.shortcuts]]
+    type = "wallpaper"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 96.0
+    box_width = 224.0
+    cx = 2416.0
+    cy = 1360.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        background_padding = 11
+        background_radius = 23
+        color = "on_surface"
+        font_family = "Rubik"
+        shadow = false
+        show_forecast = false
+
+[dock]
+active_monitor_only = true
+background_opacity = 0.84999998100101948
+cross_axis_padding = 8
+enabled = false
+icon_size = 44
+inactive_opacity = 0.62999998591840267
+inactive_scale = 0.7500000111758709
+item_spacing = 4
+launcher_position = "start"
+layer = "overlay"
+magnification_scale = 1.4000000059604645
+main_axis_padding = 18
+pinned = [
+    "org.gnome.Nautilus",
+    "zen",
+    "com.mitchellh.ghostty",
+    "ai.opencode.desktop",
+    "code",
+    "discord",
+    "com.modrinth.ModrinthApp",
+    "steam",
+    "org.godotengine.Godot4.7",
+    "dev.diegovsky.Riff",
+    "nuvio",
+    "md.obsidian.Obsidian"
+]
+radius = 30
+reserve_space = false
+show_dots = true
+smart_auto_hide = false
+
+[hooks]
+started = "first-apply-setup"
+theme_mode_changed = "noctalia msg wallpaper-next && refresh-vscode $NOCTALIA_THEME_MODE"
+
+[hot_corners]
+enabled = false
+
+    [hot_corners.bottom_right]
+    action = "none"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 1200.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 900.0
+
+[location]
+address = "São José dos Campos, Brasil"
+
+[lockscreen]
+allow_empty_password = true
+fingerprint = false
+transition = [ "stripes" ]
+transition_duration = 500
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@winit",
+    "lockscreen-widget-000000000000000c",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-widget-0000000000000011",
+    "lockscreen-widget-0000000000000012",
+    "lockscreen-widget-0000000000000013",
+    "lockscreen-widget-0000000000000010",
+    "lockscreen-widget-000000000000000e",
+    "lockscreen-widget-000000000000000f",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-widget-0000000000000005",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-000000000000000a",
+    "lockscreen-widget-000000000000000d",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000009",
+    "lockscreen-widget-000000000000000b",
+    "lockscreen-widget-0000000000000014",
+    "lockscreen-widget-0000000000000015",
+    "lockscreen-widget-0000000000000016",
+    "lockscreen-widget-0000000000000017",
+    "lockscreen-widget-0000000000000018",
+    "lockscreen-widget-0000000000000019",
+    "lockscreen-widget-000000000000001a",
+    "lockscreen-widget-000000000000001b",
+    "lockscreen-widget-000000000000001c",
+    "lockscreen-widget-000000000000001d",
+    "lockscreen-widget-000000000000001e",
+    "lockscreen-widget-000000000000001f",
+    "lockscreen-widget-0000000000000020",
+    "lockscreen-widget-0000000000000021",
+    "lockscreen-widget-0000000000000022",
+    "lockscreen-widget-0000000000000023",
+    "lockscreen-widget-0000000000000024",
+    "lockscreen-widget-0000000000000025",
+    "lockscreen-widget-0000000000000027",
+    "lockscreen-widget-0000000000000028",
+    "lockscreen-widget-0000000000000029",
+    "lockscreen-widget-000000000000002c",
+    "lockscreen-widget-000000000000002d",
+    "lockscreen-widget-0000000000000030",
+    "lockscreen-widget-000000000000002e",
+    "lockscreen-widget-000000000000002f",
+    "lockscreen-widget-0000000000000031",
+    "lockscreen-widget-0000000000000032",
+    "lockscreen-widget-0000000000000033",
+    "lockscreen-widget-0000000000000034",
+    "lockscreen-widget-0000000000000035",
+    "lockscreen-widget-0000000000000036",
+    "lockscreen-widget-0000000000000037",
+    "lockscreen-widget-0000000000000038",
+    "lockscreen-widget-0000000000000039",
+    "lockscreen-widget-000000000000003a",
+    "lockscreen-login-box@HDMI-A-1"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 1280.0
+    cy = 924.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.0
+        background_radius = 29.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 10.0
+        layout = "compact"
+        show_caps_lock = false
+        show_keyboard_layout = false
+        show_login_button = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = false
+        show_unlock_hint = true
+        show_weather = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 540.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@winit"]
+    box_height = 196.0
+    box_width = 720.0
+    cx = 281.0
+    cy = 1189.0
+    output = "winit"
+    placement_height = 0.0
+    placement_width = 0.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 194.59765625
+    box_width = 266.796875
+    cx = 765.3984375
+    cy = 467.498046875
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = true
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_padding = 21
+        font_family = "Rubik"
+        forecast_days = 2
+        shadow = false
+        show_forecast = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 96.0
+    box_width = 216.0
+    cx = 1280.0
+    cy = 429.3984375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        center_text = false
+        font_family = "Rubik"
+        format = "{:%H:%M}"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 48.0
+    box_width = 72.0
+    cx = 1688.80078125
+    cy = 435.703125
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        background = false
+        display = "gauge"
+        gauge_layout = "horizontal"
+        label_min_width = 0
+        shadow = false
+        show_label = true
+        stat = "cpu_usage"
+        stat2 = "cpu_temp"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 48.0
+    box_width = 72.0
+    cx = 1781.30078125
+    cy = 437.70703125
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background = false
+        display = "gauge"
+        shadow = false
+        stat = "cpu_temp"
+        stat2 = "cpu_temp"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
+    box_height = 52.00390625
+    box_width = 75.1953125
+    cx = 1686.3984375
+    cy = 518.103515625
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
+        background = false
+        display = "gauge"
+        shadow = false
+        stat = "ram_pct"
+        stat2 = "cpu_temp"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 44.29296875
+    box_width = 64.20703125
+    cx = 1776.205078125
+    cy = 518.759765625
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background = false
+        display = "gauge"
+        interface = ""
+        network_speed_unit = "auto"
+        shadow = false
+        stat = "swap_pct"
+        stat2 = "cpu_temp"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000009]
+    box_height = 48.0
+    box_width = 256.0
+    cx = 1280.0
+    cy = 519.4453125
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000009.settings]
+        background = false
+        format = "{:%A, %d %b. %Y}"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000a]
+    box_height = 128.60546875
+    box_width = 130.0
+    cx = 719.3984375
+    cy = 752.099609375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000a.settings]
+        background = false
+        image_path = ".config/noctalia/lockscreen/nixos.png"
+        opacity = 1.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000b]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1280.0
+    cy = 697.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000b.settings]
+        background = false
+        background_color = "surface"
+        background_padding = 4
+        background_radius = 32
+        image_path = "Pictures/PFP.png"
+        opacity = 1.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000c]
+    box_height = 736.0
+    box_width = 1376.0
+    cx = 1280.0
+    cy = 680.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000c.settings]
+        background_opacity = 1.0
+        background_radius = 32
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000d]
+    box_height = 48.0
+    box_width = 152.0
+    cx = 725.00390625
+    cy = 640.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000d.settings]
+        background = false
+        color = "primary"
+        description = ""
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "$ fetch.sh"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000e]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1736.69921875
+    cy = 779.5
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000e.settings]
+        background = true
+        hide_when_no_media = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000f]
+    box_height = 72.0
+    box_width = 312.0
+    cx = 1734.296875
+    cy = 888.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000f.settings]
+        background = true
+        background_color = "surface_container"
+        bands = 96
+        centered = true
+        color_2 = "tertiary"
+        mirrored = false
+        show_when_idle = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000010]
+    box_height = 120.0
+    box_width = 144.0
+    cx = 1650.296875
+    cy = 948.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "volume"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000010.settings]
+        background = false
+        device = "output"
+        scroll_step = 5
+        shadow = false
+        show_device = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000011]
+    box_height = 408.0
+    box_width = 384.0
+    cx = 824.0
+    cy = 804.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000011.settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000012]
+    box_height = 384.0
+    box_width = 384.0
+    cx = 1736.0
+    cy = 816.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000012.settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000013]
+    box_height = 216.0
+    box_width = 384.0
+    cx = 1735.6015625
+    cy = 457.5
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000013.settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_padding = 10
+        background_radius = 12
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000014]
+    box_height = 50.40625
+    box_width = 76.203125
+    cx = 1780.50390625
+    cy = 477.3046875
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000014.settings]
+        background = false
+        display = "gauge"
+        shadow = false
+        stat = "gpu_temp"
+        stat2 = "cpu_temp"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000015]
+    box_height = 46.3984375
+    box_width = 69.8984375
+    cx = 1871.05078125
+    cy = 477.7109375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000015.settings]
+        background = false
+        display = "gauge"
+        shadow = false
+        stat = "gpu_vram"
+        stat2 = "cpu_temp"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000016]
+    box_height = 48.0
+    box_width = 72.0
+    cx = 1686.296875
+    cy = 477.3984375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sysmon"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000016.settings]
+        background = false
+        display = "gauge"
+        gauge_layout = "horizontal"
+        shadow = false
+        stat = "gpu_usage"
+        stat2 = "cpu_temp"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000017]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1600.1015625
+    cy = 438.50390625
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000017.settings]
+        background = false
+        description = ""
+        shadow = false
+        title = "CPU"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000018]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1601.5
+    cy = 518.50390625
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000018.settings]
+        background = false
+        description = ""
+        shadow = false
+        title = "MEM"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000019]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1601.1015625
+    cy = 478.203125
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000019.settings]
+        background = false
+        shadow = false
+        title = "GPU"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001a]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 711.1669921875
+    cy = 872.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001a.settings]
+        background_color = "primary"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001b]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 711.1669921875
+    cy = 904.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001b.settings]
+        background_color = "on_primary"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001c]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 747.1669921875
+    cy = 904.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001c.settings]
+        background_color = "on_secondary"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001d]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 783.1669921875
+    cy = 904.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001d.settings]
+        background_color = "on_tertiary"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001e]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 747.1669921875
+    cy = 872.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001e.settings]
+        background_color = "secondary"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000001f]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 783.1669921875
+    cy = 872.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000001f.settings]
+        background_color = "tertiary"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000020]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 853.5615234375
+    cy = 872.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000020.settings]
+        background_color = "error"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000021]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 853.5615234375
+    cy = 904.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000021.settings]
+        background_color = "on_error"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000022]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 887.9599609375
+    cy = 904.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000022.settings]
+        background_color = "outline_variant"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000023]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 887.9599609375
+    cy = 872.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000023.settings]
+        background_color = "on_surface_variant"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000024]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 923.9599609375
+    cy = 872.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000024.settings]
+        background_color = "on_surface"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000025]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 923.9599609375
+    cy = 904.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000025.settings]
+        background_color = "surface"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000027]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 818.59375
+    cy = 872.3984375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000027.settings]
+        background_color = "hover"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000028]
+    box_height = 24.0
+    box_width = 24.0
+    cx = 818.59375
+    cy = 904.3984375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000028.settings]
+        background_color = "on_hover"
+        background_opacity = 1.0
+        background_radius = 4
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000029]
+    box_height = 21.89453125
+    box_width = 137.60546875
+    cx = 876.197265625
+    cy = 802.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000029.settings]
+        background = false
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "OS   : NixOS"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002c]
+    box_height = 21.89453125
+    box_width = 172.0068359375
+    cx = 891.3961181640625
+    cy = 770.3984375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002c.settings]
+        background = false
+        font_family = "DroidSansM Nerd Font"
+        shadow = false
+        title = "SHELL: Noctalia"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002d]
+    box_height = 21.89453125
+    box_width = 126.13834381103516
+    cx = 868.63067626953125
+    cy = 738.947265625
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002d.settings]
+        background = false
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "WM   : Niri"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002e]
+    box_height = 139.6015625
+    box_width = 141.19921875
+    cx = 945.798828125
+    cy = 440.59765625
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002e.settings]
+        background = true
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_padding = 0
+        font_family = "Rubik"
+        forecast_days = 5
+        shadow = false
+        show_forecast = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000002f]
+    box_height = 78.49609375
+    box_width = 383.59765625
+    cx = 823.798828125
+    cy = 388.748046875
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000002f.settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000030]
+    box_height = 90.703125
+    box_width = 142.0
+    cx = 945.0
+    cy = 519.4453125
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "sticker"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000030.settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12
+        image_path = ".config/noctalia/lockscreen/placeholder.jpg"
+        opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000031]
+    box_height = 120.0
+    box_width = 144.0
+    cx = 1827.69921875
+    cy = 948.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "volume"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000031.settings]
+        background = false
+        device = "input"
+        scroll_step = 5
+        shadow = false
+        show_device = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000032]
+    box_height = 48.0
+    box_width = 240.0
+    cx = 1673.49609375
+    cy = 664.8984375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000032.settings]
+        background = false
+        color = "primary"
+        description = "media.mp4 > /dev/player"
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "$ player.sh"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000033]
+    box_height = 48.0
+    box_width = 168.0
+    cx = 729.60546875
+    cy = 387.09375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000033.settings]
+        background = false
+        color = "primary"
+        description = ""
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "$ weather.sh"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000034]
+    box_height = 48.0
+    box_width = 168.0
+    cx = 1639.8984375
+    cy = 386.6953125
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000034.settings]
+        background = false
+        color = "primary"
+        description = ""
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "$ monitor.sh"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000035]
+    box_height = 21.89453125
+    box_width = 149.07258605957031
+    cx = 879.29705810546875
+    cy = 707.083984375
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000035.settings]
+        background = false
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "USER : mafios"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000036]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 843.5015869140625
+    cy = 959.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "button"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000036.settings]
+        background = true
+        color = "on_surface"
+        command = "systemctl reboot"
+        glyph = "reboot"
+        label = ""
+        variant = "default"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000037]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 895.0054931640625
+    cy = 959.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "button"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000037.settings]
+        background = true
+        color = "on_surface"
+        command = "systemctl poweroff"
+        glyph = "power"
+        label = ""
+        variant = "default"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000038]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 741.1031494140625
+    cy = 959.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "button"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000038.settings]
+        background = true
+        color = "on_surface"
+        command = "noctalia msg theme-mode-toggle"
+        glyph = "brightness-filled"
+        label = ""
+        variant = "default"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000039]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 792.5054931640625
+    cy = 959.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "button"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000039.settings]
+        background = true
+        color = "on_surface"
+        command = "systemctl suspend"
+        glyph = "moon-stars"
+        label = ""
+        variant = "default"
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000003a]
+    box_height = 1560.0
+    box_width = 352.0
+    cx = 1280.0
+    cy = 700.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000003a.settings]
+        background = false
+        background_opacity = 1.0
+        color = "surface"
+        font_family = "TeX Gyre Adventor"
+        shadow = false
+        title = "O"
+
+[nightlight]
+enabled = true
+temperature_night = 5000
+
+[notification]
+follow_focused_output = true
+
+[osd]
+background_opacity = 0.99999997764825821
+follow_focused_output = true
+offset_y = 25
+position = "bottom_center"
+
+    [osd.kinds]
+    keyboard_layout = false
+    media = false
+
+[plugin_settings."alexander/screen-toolkit"]
+panel-mode = "legacy"
+selected-ocr-lang = "eng+por"
+
+[plugin_settings."avivbintangaringga/nix-monitor"]
+update_command = "sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch && flatpak update -y"
+
+[plugin_settings."blackbartblues/keymap"]
+alt_color = "error"
+alt_text_color = "on_error"
+compositor = "niri"
+merge_similar = true
+show_undescribed = false
+
+[plugin_settings."noctalia/screen_recorder"]
+audio_source = "both"
+
+[plugin_settings."oldirtty/color_picker"]
+panel_position = "bottom_center"
+
+[plugin_settings."thepunkoff/pomodoro"]
+panel_placement = "floating"
+panel_position = "bottom_center"
+
+[plugins]
+enabled = [
+    "noctalia/screen_recorder",
+    "thepunkoff/pomodoro",
+    "alexander/screen-toolkit",
+    "nightwatch75/todo",
+    "avivbintangaringga/nix-monitor",
+    "blackbartblues/keymap",
+    "oldirtty/color_picker"
+]
+
+[shell]
+avatar_path = "Pictures/PFP.png"
+button_borders = false
+clipboard_keep_from_closed_apps = true
+font_family = "Google Sans Flex"
+password_style = "random"
+polkit_agent = true
+settings_expand_all_groups = true
+
+    [shell.launcher]
+    category_icons_only = true
+
+        [shell.launcher.providers.panels]
+        global = true
+
+        [shell.launcher.providers.session]
+        global = true
+
+    [shell.panel]
+    clipboard_placement = "attached"
+    control_center_position = "center"
+    open_near_click_control_center = true
+    open_near_click_launcher = false
+    open_near_click_session = true
+    transparency_mode = "glass"
+    wallpaper_placement = "floating"
+    wallpaper_position = "center"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 22
+
+    [shell.screenshot]
+    annotate = true
+    directory = "Pictures/Screenshots"
+
+    [shell.session]
+    grid = true
+    grid_columns = 3
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "weather-moon-stars"
+        label = "Suspender"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "noctalia msg session lock && systemctl hibernate"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "hibernate"
+        label = "Hibernar"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "reboot-windows"
+        countdown_seconds = 0.0
+        enabled = true
+        label = "Windows"
+        variant = "secondary"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 0.0
+        enabled = true
+        variant = "destructive"
+
+    [shell.shadow]
+    alpha = 0.36999999172985554
+    direction = "down_right"
+
+[system.monitor]
+cpu_usage_activity_threshold = 25
+
+[theme]
+builtin = "Rosé Pine"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-fruit-salad"
+
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "ghostty", "niri", "starship" ]
+    community_ids = [ "zen-browser", "discord", "obs", "bat", "yazi" ]
+
+        [theme.templates.user.gum-format]
+        input_path = "templates/gum/format.json"
+        output_path = "generated/gum/format.json"
+
+        [theme.templates.user.gum-theme]
+        input_path = "templates/gum/apply-theme.sh"
+        output_path = "generated/gum/apply-theme.sh"
+
+        [theme.templates.user.noctalia-theme]
+        input_path = "templates/current-theme.fish"
+        output_path = "generated/current-theme.fish"
+
+        [theme.templates.user.obsidian]
+        input_path = "templates/obsidian/obsidian.css"
+        output_path_dynamic = "bash 'templates/obsidian/apply-theme.sh' output"
+        post_hook = "bash 'templates/obsidian/apply-theme.sh' apply"
+
+        [theme.templates.user.steam]
+        input_path = "templates/steam/matugen.css"
+        output_path = "~/.local/share/Steam/steamui/skins/Material-Theme/css/main/colors/matugen.css"
+
+        [theme.templates.user.vscode_code]
+        input_path = "templates/vscode/NoctaliaTheme-color-theme.json"
+        output_path = "~/.vscode/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json"
+
+[wallpaper]
+directory_dark = "Pictures/Wallpapers/Dark"
+directory_light = "Pictures/Wallpapers/Light"
+edge_smoothness = 0.1099999975413084
+transition = [ "stripes" ]
+transition_duration = 700
+transition_on_startup = true
+
+    [wallpaper.default]
+    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+
+    [wallpaper.last]
+    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+
+    [wallpaper.monitors.DP-1]
+    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "Pictures/Wallpapers/Light/wallpaper.png"
+    theme_mode = "light"
+    wallpaper_scheme = "m3-fruit-salad"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-fruit-salad"
+
+[widget.active_window]
+color = "surface"
+font_family = "FreeSerif"
+
+[widget.brightness]
+enabled = false
+scroll_repeat = "steps"
+show_label = false
+
+[widget.clock]
+capsule = false
+capsule_fill = "on_surface"
+capsule_opacity = 0.050000000000000003
+capsule_padding = 7
+color = "primary"
+font_family = "Rubik SemiBold"
+scale = 0.80000000000000004
+tooltip_format = "{:%A, %d %b. %Y}"
+
+[widget.control-center]
+capsule = true
+capsule_opacity = 0.0
+capsule_padding = 12
+capsule_radius = "auto"
+color = "primary"
+scale = 0.65000000000000002
+
+[widget.custom_button_2]
+glyph = "caret-up-filled"
+scale = 0.65000000000000002
+type = "custom_button"
+
+[widget.custom_button_3]
+capsule = false
+capsule_padding = 8
+capsule_radius = "auto"
+color = "primary"
+glyph = "grid-dots"
+scale = 0.85000000000000009
+type = "custom_button"
+
+    [widget.custom_button_3.actions]
+    left = "panel-open launcher"
+
+[widget.custom_button_4]
+glyph = "theme-mode"
+type = "custom_button"
+
+    [widget.custom_button_4.actions]
+    left = "exec niri msg action do-screen-transition -d 250 && noctalia msg theme-mode-toggle"
+
+[widget.launcher]
+enabled = false
+
+[widget.lock_keys]
+show_scroll_lock = true
+
+[widget.media]
+hide_when_idle = true
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+
+[widget.nix-monitor]
+show_text = false
+type = "avivbintangaringga/nix-monitor:nix-monitor"
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.session]
+capsule = true
+capsule_fill = "on_surface"
+capsule_opacity = 0.050000000000000003
+capsule_padding = 5
+color = "error"
+
+[widget.taskbar]
+active_indicator_color = "tertiary"
+enabled = false
+group_by_workspace = true
+inactive_opacity = 0.87
+minimal = true
+workspace_group_capsule = false
+workspace_group_content = "dots"
+workspace_label_placement = "inside"
+
+[widget.todo]
+font_scale = 0.33000000000000002
+show_label = false
+type = "nightwatch75/todo:todo"
+
+[widget.tray]
+drawer = false
+drawer_item_size = 22.0
+hidden = [ "fcitx5" ]
+scale = 0.80000000000000004
+
+[widget.volume]
+show_label = false
+
+[widget.workspaces]
+capsule_opacity = 0.0
+capsule_padding = 4
+empty_color = "tertiary"
+font_family = "DejaVu Sans Mono"
+occupied_color = "tertiary"
+pill_scale = 0.5
+show_labels = false

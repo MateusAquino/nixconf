@@ -1,0 +1,81 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "auto",
+    "source": "~/.config/fastfetch/nixos.txt",
+    "color": { "1": "#4d6fb7", "2": "#77b6e1" },
+    "padding": {
+      "top": 1,
+      "left": 1
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "color": "white",
+    "constants": ["\u001b[0m", "\u001b[31m", "\u001b[32m", "\u001b[33m", "\u001b[34m", "\u001b[35m", "\u001b[36m"]
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "key": "╭────────────────────────────────────────╮"
+    },
+    {
+      "type": "command",
+      "key": "│ {$5}{$1}  user  ",
+      "text": "echo $USER",
+      "format": "{$5}{>27}{$1} │"
+    },
+    {
+      "type": "command",
+      "key": "│ {$5}{$1}  hname ",
+      "text": "hostnamectl hostname",
+      "format": "{$5}{>27}{$1} │"
+    },
+    {
+      "type": "uptime",
+      "key": "│ {$2}{$1}  uptime",
+      "format": "{$2}{formatted>27}{$1} │"
+    },
+    {
+      "type": "command",
+      "key": "│ {$6}󰍛{$1}  mem   ",
+      "text": "free -m | awk 'NR==2{printf \"%.2f / %.2f GB (%.0f%%)\",$3/1024,$2/1024,$3/$2*100}'",
+      "format": "{$6}{>27}{$1} │"
+    },
+    {
+      "type": "command",
+      "key": "│ {$6}󰉉{$1}  disk  ",
+      "text": "df -B1 / | awk 'NR==2{printf \"%.2f / %.2f GB (%.0f%%)\",$3/1024/1024/1024,$2/1024/1024/1024,$3/$2*100}'",
+      "format": "{$6}{>27}{$1} │"
+    },
+    {
+      "type": "os",
+      "key": "│ {$3}󱄅{$1}  distro",
+      "format": "{$3}{pretty-name>27}{$1} │"
+    },
+    {
+      "type": "kernel",
+      "key": "│ {$3}{$1}  kernel",
+      "format": "{$3}{release>27}{$1} │"
+    },
+    {
+      "type": "shell",
+      "key": "│ {$3}{$1}  shell ",
+      "format": "{$3}{pretty-name>27}{$1} │"
+    },
+    {
+      "type": "cpu",
+      "key": "│ {$4}{$1}  cpu   ",
+      "format": "{$4}{name>27}{$1} │"
+    },
+    {
+      "type": "gpu",
+      "key": "│ {$4}{$1}  gpu   ",
+      "format": "{$4}{name>27}{$1} │"
+    },
+    {
+      "type": "custom",
+      "key": "╰────────────────────────────────────────╯"
+    }
+  ]
+}

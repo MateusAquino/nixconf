@@ -1,0 +1,15 @@
+[Desktop Entry]
+Categories=Game;ActionGame;AdventureGame;Simulation;
+Exec=flatpak run --branch=stable --arch=x86_64 --command=modrinth-app com.modrinth.ModrinthApp
+Icon=com.modrinth.ModrinthApp
+Name=Modrinth App
+Terminal=false
+Type=Application
+MimeType=application/x-modrinth-modpack+zip;x-scheme-handler/modrinth
+X-Desktop-File-Install-Version=0.28
+Comment=Modrinth's game launcher
+StartupNotify=true
+Keywords=game;minecraft;mc;
+StartupWMClass=modrinth-app-wrapped
+X-Flatpak-RenamedFrom=Modrinth App.desktop;
+X-Flatpak=com.modrinth.ModrinthApp

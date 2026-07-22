@@ -1,0 +1,69 @@
+# noctalia-greeter sync.toml (UI + Sync; not managed by Nix)
+# [session] last, [session.power] suspend/reboot/shutdown, [[session.actions]] action/command/label/glyph
+# [appearance] scheme, theme_mode, corner_radius_scale, font_family
+# [appearance.palette] full color role table, [appearance.wallpaper]/[appearance.wallpapers.<connector>]
+# [output] layout/transforms/scales
+
+[appearance]
+corner_radius_scale = 1.0
+font_family = "Google Sans Flex"
+scheme = "Synced"
+theme_mode = "dark"
+
+    [appearance.palette]
+    error = "#FFB4AB"
+    hover = "#80D4D9"
+    on_error = "#690005"
+    on_hover = "#003739"
+    on_primary = "#003916"
+    on_secondary = "#003916"
+    on_surface = "#D7E5E6"
+    on_surface_variant = "#B1CCCD"
+    on_tertiary = "#003739"
+    outline = "#324B4D"
+    primary = "#84D994"
+    secondary = "#9AD4A1"
+    shadow = "#000000"
+    surface = "#091516"
+    surface_variant = "#152222"
+    tertiary = "#80D4D9"
+
+    [appearance.wallpaper]
+    fill_mode = "crop"
+    path = "/var/lib/noctalia-greeter/wallpaper.png"
+
+    [appearance.wallpapers.DP-1]
+    fill_mode = "crop"
+    path = "/var/lib/noctalia-greeter/wallpaper-DP-1.png"
+
+[output]
+scales = "DP-1:1.000"
+transforms = "DP-1:normal"
+
+[session]
+last = "Niri"
+
+    [[session.actions]]
+    action = "lock"
+
+    [[session.actions]]
+    action = "lock_and_suspend"
+    glyph = "weather-moon-stars"
+    label = "Suspender"
+
+    [[session.actions]]
+    action = "command"
+    command = "noctalia msg session lock && systemctl hibernate"
+    glyph = "hibernate"
+    label = "Hibernar"
+
+    [[session.actions]]
+    action = "reboot"
+
+    [[session.actions]]
+    action = "command"
+    command = "reboot-windows"
+    label = "Windows"
+
+    [[session.actions]]
+    action = "shutdown"
