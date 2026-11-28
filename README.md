@@ -37,9 +37,10 @@ Then switch:
 sudo nixos-rebuild switch --flake .#<host>
 ```
 
-The flake input is a local `git+file` checkout, so `target/` and other ignored
-build output are not copied into the Nix store. New files in the SecretSpec
-checkout must be staged with `git add -N` or committed before Nix sees them.
+The SecretSpec input is fetched from the fork branch for PR #569, so ignored
+build output such as `target/` is not copied into the Nix store. Push changes to
+that branch and refresh `flake.lock`; switch to `github:cachix/secretspec` after
+the PR is merged.
 
 ## Repair
 
@@ -124,15 +125,14 @@ nix run .#vm -- -display sdl,gl=on
 
 ## Pre-release note
 
-The SecretSpec NixOS integration is unreleased. `flake.nix` points at
-`git+file:///home/mafios/GitHub/secretspec`; on another machine, point
-`inputs.secretspec` at the same checkout, a fork, or a PR branch:
+The SecretSpec NixOS integration is under review in
+[PR #569](https://github.com/cachix/secretspec/pull/569). `flake.nix` points at
+the fork branch:
 
 ```nix
-inputs.secretspec.url = "github:cachix/secretspec/<branch>";
-# or:
-inputs.secretspec.url = "github:<user>/secretspec/<rev>";
+inputs.secretspec.url =
+  "github:MateusAquino/secretspec?ref=feat/nixos-integration";
 ```
 
-Pin a commit for reproducible rebuilds. After merging, use
-`github:cachix/secretspec`.
+Pin a commit for reproducible rebuilds. After the PR is merged, switch to
+`github:cachix/secretspec` and refresh `flake.lock`.

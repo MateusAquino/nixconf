@@ -5,11 +5,10 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     secretspec = {
-      # For local testing, point this at the checkout containing the NixOS
-      # integration. Replace with github:cachix/secretspec after it is merged.
-      # Use git+file rather than path so ignored build output (target/, .devenv/)
-      # is not copied into the Nix store.
-      url = "git+file:///home/mafios/GitHub/secretspec";
+      # Unreleased NixOS integration, published for review in
+      # https://github.com/cachix/secretspec/pull/569.
+      # Switch to github:cachix/secretspec after it is merged.
+      url = "github:MateusAquino/secretspec?ref=feat/nixos-integration";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

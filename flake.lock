@@ -221,16 +221,18 @@
         ]
       },
       "locked": {
-        "dirtyRev": "7244c9b36e2d3cd2279b06f8ca56c971342ca89d-dirty",
-        "dirtyShortRev": "7244c9b-dirty",
-        "lastModified": 1795733535,
-        "narHash": "sha256-hvC8L1mdQSAnhcYniCHgub6KCY4ISlDW4WahnlBr974=",
-        "type": "git",
-        "url": "file:///home/mafios/GitHub/secretspec"
+        "lastModified": 1795847289,
+        "narHash": "sha256-1Yd30zOjK7Xd0jH1SAKoji5waQF18BvEfRH92gsymWk=",
+        "owner": "MateusAquino",
+        "repo": "secretspec",
+        "rev": "b9df49e515b794cdbc69f247507f579c5d1d1a49",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///home/mafios/GitHub/secretspec"
+        "owner": "MateusAquino",
+        "ref": "feat/nixos-integration",
+        "repo": "secretspec",
+        "type": "github"
       }
     },
     "zen-browser": {
