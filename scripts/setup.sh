@@ -7,6 +7,14 @@ set -euo pipefail
 
 export LC_ALL=C
 
+# gpg-agent needs the current terminal for pinentry. Set it here so setup and
+# repair can create/test keys without the user exporting GPG_TTY manually.
+if [[ -t 0 ]]; then
+  GPG_TTY="$(tty)"
+  export GPG_TTY
+  gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1 || true
+fi
+
 host=""
 host_explicit=false
 provider_only=false
@@ -49,6 +57,8 @@ default_mon_x=()
 default_mon_y=()
 default_secret_features=()
 default_secret_packages=()
+default_signing_enable=false
+default_signing_key=""
 config_json=""
 feature_states_json='{}'
 feature_paths=()
@@ -462,6 +472,7 @@ load_host_config() {
       secretFeatures = config.dotfiles.secretspec.features;
       secretPackages = map (package: package.pname or package.name) config.dotfiles.secretspec.extraPackages;
       inlineProvider = config.dotfiles.secretspec.provider;
+      signing = config.gitSetup.signing;
     }
   '
 
@@ -481,6 +492,8 @@ load_host_config() {
   default_ai_local="$(jq -r '.aiLocal // false' <<<"$config_json")"
   default_is_vm="$(jq -r '.isVM // false' <<<"$config_json")"
   default_primary="$(jq -r '.primary // ""' <<<"$config_json")"
+  default_signing_enable="$(jq -r '.signing.enable // false' <<<"$config_json")"
+  default_signing_key="$(jq -r '.signing.key // ""' <<<"$config_json")"
 
   local name width height refresh scale x y
   while IFS=$'\t' read -r name width height refresh scale x y; do
@@ -1201,9 +1214,15 @@ render_host_config() {
       };
     };
 
-    gitSetup.user = {
-      name = "$(nix_escape "$name")";
-      email = "$(nix_escape "$email")";
+    gitSetup = {
+      user = {
+        name = "$(nix_escape "$name")";
+        email = "$(nix_escape "$email")";
+      };
+      signing = {
+        enable = $gpg_enable;
+        key = "$(nix_escape "$gpg_key")";
+      };
     };
 
     nvidiaSetup = $nvidia;
@@ -1363,6 +1382,11 @@ email=""
 is_vm="$default_is_vm"
 nvidia="$default_nvidia"
 ai_local="$default_ai_local"
+gpg_enable="$default_signing_enable"
+gpg_key="$default_signing_key"
+if ! "$existing"; then
+  gpg_enable=true
+fi
 
 configure_identity() {
   local current_name="${name:-$default_name}"
@@ -1392,6 +1416,129 @@ configure_identity() {
     ai_local=true
   else
     ai_local=false
+  fi
+}
+
+gpg_secret_fingerprint() {
+  local query="$1"
+  [[ -n "$query" ]] || return 0
+  gpg --batch --with-colons --list-secret-keys "$query" 2>/dev/null |
+    awk -F: '/^fpr:/ { print $10; exit }' || true
+}
+
+gpg_enable_feature() {
+  if ! "$gpg_enable"; then
+    return
+  fi
+  local -a kept=()
+  local path
+  for path in "${disabled[@]}"; do
+    [[ "$path" == "gpg" ]] || kept+=("$path")
+  done
+  disabled=("${kept[@]}")
+}
+
+gpg_secret_path="/run/secretspec/current/secrets/GPG_PRIVATE_KEY"
+
+gpg_import_from_secretspec() {
+  local path="$gpg_secret_path"
+  if ! sudo test -f "$path"; then
+    return 1
+  fi
+  local temp
+  temp="$(mktemp)"
+  chmod 600 "$temp"
+  if ! sudo cat "$path" | tee "$temp" >/dev/null; then
+    rm -f "$temp"
+    return 1
+  fi
+  if ! gpg --batch --import "$temp" >/dev/null 2>&1; then
+    shred -u "$temp" 2>/dev/null || rm -f "$temp"
+    return 1
+  fi
+  shred -u "$temp" 2>/dev/null || rm -f "$temp"
+  return 0
+}
+
+configure_gpg() {
+  gpg_enable_feature
+
+  if ! confirm_default "Sign Git commits with GPG?" "$gpg_enable"; then
+    gpg_enable=false
+    gpg_key=""
+    return
+  fi
+  gpg_enable=true
+
+  local fingerprint created=false
+  fingerprint="$(gpg_secret_fingerprint "$email")"
+  if [[ -z "$fingerprint" && -n "$gpg_key" ]]; then
+    fingerprint="$(gpg_secret_fingerprint "$gpg_key")"
+  fi
+
+  if [[ -n "$fingerprint" ]]; then
+    if confirm_default "Use existing GPG key $fingerprint for signing?" true; then
+      gpg_key="$fingerprint"
+      gpg_enable_feature
+      return
+    fi
+  fi
+
+  local -a sources=("Generate a new GPG key" "Skip signing")
+  if sudo test -f "$gpg_secret_path"; then
+    sources=("Use the GPG key from SecretSpec" "${sources[@]}")
+  elif grep -q '^GPG_PRIVATE_KEY[[:space:]]*=' "$repo/secretspec.toml" 2>/dev/null; then
+    printf 'GPG_PRIVATE_KEY is declared in secretspec.toml but is not materialized yet.\n' >&2
+  fi
+
+  local source
+  source="$(gum choose --header "GPG key source:" "${sources[@]}" || true)"
+  case "$source" in
+    "Use the GPG key from SecretSpec")
+      if ! gpg_import_from_secretspec; then
+        printf 'Could not import GPG_PRIVATE_KEY from SecretSpec; signing will be disabled.\n' >&2
+        gpg_enable=false
+        gpg_key=""
+        return
+      fi
+      fingerprint="$(gpg_secret_fingerprint "$email")"
+      ;;
+    "Generate a new GPG key")
+      gum style --border rounded --padding "0 1" \
+        "Creating a GPG key" \
+        "Choose a passphrase when gpg prompts." \
+        "The public key is printed for GitHub after creation."
+      if ! gpg --quick-generate-key "$name <$email>" rsa4096 sign 2y; then
+        printf 'Could not create a GPG key; signing will be disabled.\n' >&2
+        gpg_enable=false
+        gpg_key=""
+        return
+      fi
+      created=true
+      fingerprint="$(gpg_secret_fingerprint "$email")"
+      ;;
+    *)
+      gpg_enable=false
+      gpg_key=""
+      return
+      ;;
+  esac
+
+  if [[ -z "$fingerprint" ]]; then
+    printf 'Could not find the GPG key; signing will be disabled.\n' >&2
+    gpg_enable=false
+    gpg_key=""
+    return
+  fi
+
+  gpg_key="$fingerprint"
+  gpg_enable_feature
+
+  if "$created"; then
+    printf '\nGPG key: %s\n' "$gpg_key"
+    printf 'Add this public key at https://github.com/settings/gpg/new:\n\n'
+    gpg --armor --export "$gpg_key" || true
+    printf '\n'
   fi
 }
 
@@ -1786,9 +1933,15 @@ show_summary() {
     fi
   fi
 
+  local signing_summary="disabled"
+  if "$gpg_enable"; then
+    signing_summary="enabled (${gpg_key:-key pending})"
+  fi
+
   gum style --border rounded --padding "1 2" \
     "Host: $host" \
     "Git: $name <$email>" \
+    "GPG signing: $signing_summary" \
     "VM: $is_vm | NVIDIA: $nvidia | Local AI: $ai_local" \
     "Primary: $primary" \
     "Displays: $monitor_summary" \
@@ -1851,6 +2004,7 @@ apply_and_finish() {
     cp "$nixos_dir/hardware-configuration.nix" "hosts/$host/hardware-configuration.nix"
   fi
 
+  gpg_enable_feature
   render_host_config "$tmp_host"
 
   if "$existing"; then
@@ -1911,6 +2065,7 @@ apply_and_finish() {
 configure_identity
 configure_display
 configure_features
+configure_gpg
 configure_provider
 
 while true; do
@@ -1921,6 +2076,7 @@ while true; do
       "Edit identity" \
       "Edit display" \
       "Edit features" \
+      "Edit GPG signing" \
       "Edit provider" \
       "Quit without applying" || true
   )"
@@ -1940,6 +2096,9 @@ while true; do
       ;;
     "Edit features")
       configure_features
+      ;;
+    "Edit GPG signing")
+      configure_gpg
       ;;
     "Edit provider")
       configure_provider

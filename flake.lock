@@ -224,7 +224,7 @@
         "dirtyRev": "7244c9b36e2d3cd2279b06f8ca56c971342ca89d-dirty",
         "dirtyShortRev": "7244c9b-dirty",
         "lastModified": 1795733535,
-        "narHash": "sha256-DUERNwmofTFyKvEWSP5d3lw02TxDRW2mM30x/VyFIx8=",
+        "narHash": "sha256-hvC8L1mdQSAnhcYniCHgub6KCY4ISlDW4WahnlBr974=",
         "type": "git",
         "url": "file:///home/mafios/GitHub/secretspec"
       },

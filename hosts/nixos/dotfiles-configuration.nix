@@ -22,9 +22,15 @@
       };
     };
 
-    gitSetup.user = {
-      name = "MateusAquino";
-      email = "mateusaqb@gmail.com";
+    gitSetup = {
+      user = {
+        name = "MateusAquino";
+        email = "mateusaqb@gmail.com";
+      };
+      signing = {
+        enable = true;
+        key = "FAA28E85E571D2FA65503C8153410600CA134953";
+      };
     };
 
     nvidiaSetup = true;

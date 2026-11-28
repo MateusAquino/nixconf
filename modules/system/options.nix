@@ -76,10 +76,13 @@
       signing = {
         enable = lib.mkOption {
           type = lib.types.bool;
+          default = false;
         };
 
         key = lib.mkOption {
           type = lib.types.str;
+          default = "";
+          description = "GPG key fingerprint, key ID, or UID email used for signing.";
         };
       };
     };

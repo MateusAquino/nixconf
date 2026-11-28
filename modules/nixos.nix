@@ -157,6 +157,11 @@ in
             mode = "0400";
           };
 
+          secrets.GPG_PRIVATE_KEY = {
+            mode = "0400";
+            required = false;
+          };
+
           templates.nix-access-tokens = {
             content = "access-tokens = github.com=${config.services.secretspec.secrets.GITHUB_TOKEN.placeholder}\n";
             mode = "0400";
@@ -227,12 +232,15 @@ in
           pkgs.age
           pkgs.diffutils
           pkgs.findutils
+          pkgs.gawk
           pkgs.git
           pkgs.gnugrep
+          pkgs.gnupg
           pkgs.gnused
           pkgs.gum
           pkgs.jq
           pkgs.micro
+          pkgs.pinentry-curses
           pkgs.sops
           pkgs.nix
           pkgs.nixos-install-tools

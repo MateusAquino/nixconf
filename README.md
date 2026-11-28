@@ -22,7 +22,10 @@ SecretSpec there or change `inputs.secretspec` first; see the pre-release note.
   files are missing;
 - writes `hosts/<host>/configuration.nix` and
   `hosts/<host>/hardware-configuration.nix`;
-- asks for identity, displays, features, and the SecretSpec provider;
+- asks for identity, displays, features, GPG signing, and the SecretSpec
+  provider;
+- imports `GPG_PRIVATE_KEY` from SecretSpec when available, otherwise creates
+  a key and prints it for GitHub;
 - writes `hosts/<host>/dotfiles-configuration.nix`;
 - offers to link `/etc/nixos` to this checkout, keeping the previous directory
   as `/etc/nixos.before-dotfiles`;
@@ -78,11 +81,19 @@ After changing a credential in the provider:
 
 ```bash
 nix run .#setup -- --provider-only
-sudo secretspec nixos refresh
+nix run .#secretspec -- nixos refresh
 ```
 
-`/etc/secretspec/plan.json` is installed by `nixos-rebuild switch`, so refresh
-works after the first switch. Before that, pass `--plan <path>` explicitly.
+Provider commands can use the installed plan and its sealed credentials without
+exporting `BWS_ACCESS_TOKEN` or installing `bws` globally:
+
+```bash
+nix run .#secretspec -- nixos exec -- secretspec set GPG_PRIVATE_KEY --from-file -
+```
+
+`/etc/secretspec/plan.json` is installed by `nixos-rebuild switch`, so both
+commands work after the first switch. Before that, pass `--plan <path>`
+explicitly.
 
 ## Features
 
