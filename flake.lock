@@ -1,26 +1,5 @@
 {
   "nodes": {
-    "charmbracelet": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": "treefmt-nix"
-      },
-      "locked": {
-        "lastModified": 1795145255,
-        "narHash": "sha256-6qwI/mAbmQaX40TBilcUpYscZGqQCImyxJAuVS6QP6M=",
-        "owner": "charmbracelet",
-        "repo": "nur",
-        "rev": "159a6500da7ab96428d6511506f43bfd5481f488",
-        "type": "github"
-      },
-      "original": {
-        "owner": "charmbracelet",
-        "repo": "nur",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -172,11 +151,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795085501,
-        "narHash": "sha256-kqy60mdSH4GQAv3kzSeefteaiCv9arf3P+auosZrpo0=",
-        "rev": "0bb8272318b4ca41bf0edc6224df3e3e3046b70d",
+        "lastModified": 1795234589,
+        "narHash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q=",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1124497.0bb8272318b4/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -188,16 +167,15 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1795294847,
-        "narHash": "sha256-z+HrwrUuWj3xUEabfqW9cszBEqNx9kQxfvDi8lu4R1E=",
+        "lastModified": 1795797641,
+        "narHash": "sha256-gSj0GrlTj2QNsTZwH19wKqX8LSwOwZGz9jfSD+LyU14=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "db96d6252d01377c230a9e77bf26d8ff88f76b7d",
+        "rev": "17e51bdbcd13da9f57858fbb30f19b7d723e629c",
         "type": "github"
       },
       "original": {
         "owner": "noctalia-dev",
-        "ref": "cachix",
         "repo": "noctalia",
         "type": "github"
       }
@@ -224,7 +202,6 @@
     },
     "root": {
       "inputs": {
-        "charmbracelet": "charmbracelet",
         "flake-parts": "flake-parts",
         "flatpaks": "flatpaks",
         "google-sans-flex": "google-sans-flex",
@@ -233,28 +210,27 @@
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
+        "secretspec": "secretspec",
         "zen-browser": "zen-browser"
       }
     },
-    "treefmt-nix": {
+    "secretspec": {
       "inputs": {
         "nixpkgs": [
-          "charmbracelet",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1769353635,
-        "narHash": "sha256-J0G1ACrUK29M0THPAsz429eZX07GmR9Bs/b0pB3N0dQ=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "f46bb205f239b415309f58166f8df6919fa88377",
-        "type": "github"
+        "dirtyRev": "7244c9b36e2d3cd2279b06f8ca56c971342ca89d-dirty",
+        "dirtyShortRev": "7244c9b-dirty",
+        "lastModified": 1795733535,
+        "narHash": "sha256-DUERNwmofTFyKvEWSP5d3lw02TxDRW2mM30x/VyFIx8=",
+        "type": "git",
+        "url": "file:///home/mafios/GitHub/secretspec"
       },
       "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "type": "github"
+        "type": "git",
+        "url": "file:///home/mafios/GitHub/secretspec"
       }
     },
     "zen-browser": {

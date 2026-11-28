@@ -1,55 +1,245 @@
-{ ... }: {
-  flake.nixosModules.nixos = { pkgs, ... }: {
-    nix.settings.max-jobs = 2;
-    nix.settings.access-tokens = [
-      "github.com=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" # TODO: MOVE TO SECRETS
-    ];
+{ inputs, ... }:
+let
+  # Features used by `nix run .#secretspec` during setup. Individual hosts
+  # choose their own smaller set through `dotfiles.secretspec.features`.
+  setupFeatures = [
+    "cli"
+    "age"
+    "bw"
+    "bws"
+    "doppler"
+    "infisical"
+    "openbao"
+    "sops"
+    "vault"
+  ];
 
-    environment.systemPackages = with pkgs; [
-      libdisplay-info
-      efibootmgr
-      obs-studio
-      hyprpicker
-      mesa-demos
-      celluloid
-      nix-tree
-      usbutils
-      nixfmt
-      ffmpeg
-      devenv
-      pinta
-      nixd
-      jq
-    ];
+  secretspecPackage =
+    pkgs: features:
+    inputs.secretspec.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+      buildFeatures = features;
+    };
+in
+{
+  flake.nixosModules.nixos =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.dotfiles.secretspec;
+      externalProvider = "/var/lib/secretspec/provider.toml";
 
-    programs = {
-      gpu-screen-recorder.enable = true;
+      providerFile =
+        provider:
+        pkgs.writeText "secretspec-provider.toml" (
+          ''
+            [project]
+            name = "dotfiles-provider"
+            revision = "1.0"
+            require_reason = false
 
-      nix-ld = {
-        enable = true;
-        libraries = with pkgs; [
-          libxtst
+            [providers.storage]
+            uri = ${builtins.toJSON provider.uri}
+          ''
+          + lib.optionalString (provider.credentials != { }) (
+            "\n[providers.storage.credentials]\n"
+            + lib.concatStringsSep "\n" (
+              lib.mapAttrsToList (name: source: "${name} = ${builtins.toJSON source}") provider.credentials
+            )
+          )
+          + "\n\n[profiles]\n"
+        );
+
+      providerSources =
+        if cfg.provider == null then
+          [
+            "${../secretspec.toml}"
+            externalProvider
+          ]
+        else
+          [
+            "${../secretspec.toml}"
+            (providerFile cfg.provider)
+          ];
+
+      # The wrapper keeps the checked-in manifest generic. Hosts either point at
+      # /var/lib/secretspec/provider.toml (provider URI outside the repository) or set
+      # dotfiles.secretspec.provider inline (provider URI in the host config).
+      manifest = pkgs.writeText "secretspec.toml" ''
+        [project]
+        name = "dotfiles"
+        revision = "1.0"
+        require_reason = false
+        extends = ${builtins.toJSON providerSources}
+
+        [profiles]
+      '';
+    in
+    {
+      imports = [ inputs.secretspec.nixosModules.default ];
+
+      options.dotfiles.secretspec = {
+        features = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [
+            "cli"
+            "bws"
+          ];
+          description = ''
+            Cargo features compiled into the SecretSpec package for this host.
+            Add provider features here when selecting a different provider.
+          '';
+        };
+
+        extraPackages = lib.mkOption {
+          type = lib.types.listOf lib.types.package;
+          default = [ ];
+          description = ''
+            Provider CLI packages made available to the SecretSpec refresh
+            service on this host, for example `pkgs.bws` or `pkgs.sops`.
+          '';
+        };
+
+        provider = lib.mkOption {
+          type = lib.types.nullOr (
+            lib.types.submodule {
+              options = {
+                uri = lib.mkOption {
+                  type = lib.types.str;
+                };
+                credentials = lib.mkOption {
+                  type = lib.types.attrsOf lib.types.str;
+                  default = { };
+                  description = "Credential name to SecretSpec credential source.";
+                };
+              };
+            }
+          );
+          default = null;
+          description = ''
+            Provider alias embedded in Nix. Leave null to read the provider URI
+            and credential wiring from /var/lib/secretspec/provider.toml at runtime.
+            Setting this puts the URI in the Nix store and the host config.
+          '';
+        };
+      };
+
+      config = {
+        assertions = [
+          {
+            assertion =
+              cfg.provider == null
+              || lib.all (name: builtins.match "[A-Za-z0-9_-]+" name != null) (
+                builtins.attrNames cfg.provider.credentials
+              );
+            message = "dotfiles.secretspec.provider credential names must contain only letters, digits, _ or -";
+          }
         ];
+
+        # The token is rendered from the configured provider at refresh time.
+        # Keep it out of /etc/nix/nix.conf: clients parse that file too, and the
+        # template is root-only. The daemon reads it through NIX_CONFIG instead.
+        systemd.services.nix-daemon.environment.NIX_CONFIG =
+          "!include ${config.services.secretspec.templates.nix-access-tokens.path}";
+
+        services.secretspec = {
+          enable = true;
+          package = secretspecPackage pkgs cfg.features;
+          manifest = manifest;
+          profile = "default";
+          useSystemdActivation = true;
+          extraPackages = cfg.extraPackages;
+
+          secrets.GITHUB_TOKEN = {
+            mode = "0400";
+          };
+
+          templates.nix-access-tokens = {
+            content = "access-tokens = github.com=${config.services.secretspec.secrets.GITHUB_TOKEN.placeholder}\n";
+            mode = "0400";
+            units = [ "nix-daemon.service" ];
+          };
+        };
+
+        nix.settings.max-jobs = 2;
+
+        environment.systemPackages = with pkgs; [
+          libdisplay-info
+          efibootmgr
+          obs-studio
+          hyprpicker
+          mesa-demos
+          celluloid
+          nix-tree
+          usbutils
+          nixfmt
+          ffmpeg
+          devenv
+          pinta
+          nixd
+          jq
+        ];
+
+        programs = {
+          gpu-screen-recorder.enable = true;
+
+          nix-ld = {
+            enable = true;
+            libraries = with pkgs; [
+              libxtst
+            ];
+          };
+        };
+
+        services.teamviewer.enable = false;
+
+        environment.sessionVariables = {
+          ERL_AFLAGS = "-kernel shell_history enabled";
+        };
+
+        nix.gc = {
+          automatic = true;
+          dates = "*-*-* 21:00:00"; # every night at 21:00
+          options = "--delete-older-than 7d";
+        };
+
+        nix.settings.experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
+
+        system.activationScripts.binbash.text = "ln -sf /run/current-system/sw/bin/bash /bin/bash";
       };
     };
 
-    services.teamviewer.enable = false;
+  perSystem = { pkgs, ... }: {
+    packages.secretspec = secretspecPackage pkgs setupFeatures;
 
-    environment.sessionVariables = {
-      ERL_AFLAGS = "-kernel shell_history enabled";
+    apps.setup = {
+      type = "app";
+      program = pkgs.writeShellApplication {
+        name = "nixconf-setup";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.age
+          pkgs.diffutils
+          pkgs.findutils
+          pkgs.git
+          pkgs.gnugrep
+          pkgs.gnused
+          pkgs.gum
+          pkgs.jq
+          pkgs.micro
+          pkgs.sops
+          pkgs.nix
+          pkgs.nixos-install-tools
+          pkgs.util-linux
+        ];
+        text = builtins.readFile ../scripts/setup.sh;
+      };
     };
-
-    nix.gc = {
-      automatic = true;
-      dates = "*-*-* 21:00:00"; # every night at 21:00
-      options = "--delete-older-than 7d";
-    };
-
-    nix.settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-
-    system.activationScripts.binbash.text = "ln -sf /run/current-system/sw/bin/bash /bin/bash";
   };
 }

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Run the flake app with a visible message before Nix starts evaluating and
+# downloading. The app itself cannot show anything until Nix has built it.
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$repo"
+
+printf 'Preparing Nixconf setup. This can take a few minutes...\n'
+
+exec nix \
+  --extra-experimental-features 'nix-command flakes' \
+  --option access-tokens "" \
+  --print-build-logs \
+  run "$repo#setup" -- "$@"

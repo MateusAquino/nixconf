@@ -76,26 +76,28 @@
     {
       packages.vm = inputs.self.nixosConfigurations.nixos.config.system.build.vm;
 
-      apps.demo = {
-        type = "app";
-        program = lib.getExe (
-          pkgs.writeShellScriptBin "run-vm" ''
-            export NIX_DISK_IMAGE="/run/user/$(id -u)/mafios-disposable-sandbox.qcow2"
-            export SDL_VIDEODRIVER="wayland"
-            trap 'rm -f "$NIX_DISK_IMAGE"' EXIT INT TERM
-            ${config.packages.vm}/bin/run-nixos-vm -snapshot "$@"
-          ''
-        );
-      };
+      apps = {
+        demo = {
+          type = "app";
+          program = lib.getExe (
+            pkgs.writeShellScriptBin "run-vm" ''
+              export NIX_DISK_IMAGE="/run/user/$(id -u)/mafios-disposable-sandbox.qcow2"
+              export SDL_VIDEODRIVER="wayland"
+              trap 'rm -f "$NIX_DISK_IMAGE"' EXIT INT TERM
+              ${config.packages.vm}/bin/run-nixos-vm -snapshot "$@"
+            ''
+          );
+        };
 
-      apps.vm = {
-        type = "app";
-        program = lib.getExe (
-          pkgs.writeShellScriptBin "run-vm" ''
-            export SDL_VIDEODRIVER="wayland"
-            ${config.packages.vm}/bin/run-nixos-vm "$@"
-          ''
-        );
+        vm = {
+          type = "app";
+          program = lib.getExe (
+            pkgs.writeShellScriptBin "run-vm" ''
+              export SDL_VIDEODRIVER="wayland"
+              ${config.packages.vm}/bin/run-nixos-vm "$@"
+            ''
+          );
+        };
       };
     };
 }

@@ -1,28 +1,22 @@
 {
   description = "mafios - NixOS configuration";
 
-  nixConfig = {
-    extra-substituters = [
-      "https://noctalia.cachix.org"
-    ];
-
-    extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-  };
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    charmbracelet = {
-      url = "github:charmbracelet/nur";
+    secretspec = {
+      # For local testing, point this at the checkout containing the NixOS
+      # integration. Replace with github:cachix/secretspec after it is merged.
+      # Use git+file rather than path so ignored build output (target/, .devenv/)
+      # is not copied into the Nix store.
+      url = "git+file:///home/mafios/GitHub/secretspec";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    noctalia.url = "github:noctalia-dev/noctalia";
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
