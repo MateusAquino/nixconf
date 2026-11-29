@@ -29,12 +29,8 @@
           (directory "Screenshots" [ ])
 
           (directory "Wallpapers" [
-            (directory "Dark" [
-              (seedAs 0644 "${self}/assets/user/wallpapers/dark.png" "wallpaper.png")
-            ])
-            (directory "Light" [
-              (seedAs 0644 "${self}/assets/user/wallpapers/light.png" "wallpaper.png")
-            ])
+            (seedAs 0644 "${self}/assets/user/wallpapers/dark.png" "dark-wallpaper.png")
+            (seedAs 0644 "${self}/assets/user/wallpapers/light.png" "light-wallpaper.png")
           ])
         ])
       ];

@@ -11,3 +11,4 @@ cursor-style = bar
 cursor-style-blink = false
 
 theme = noctalia
+app-notifications = no-config-reload

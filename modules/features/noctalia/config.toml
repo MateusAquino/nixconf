@@ -30,12 +30,12 @@ order = [ "default", "top", "right", "bot" ]
         "custom_button_3",
         "custom_button_4",
         "clipboard",
-        "todo",
         "notifications",
         "bluetooth",
         "battery",
         "recorder",
-        "screenshot"
+        "screenshot",
+        "todo"
     ]
     end = [ "privacy", "group:g1", "clock" ]
     margin_ends = 0
@@ -189,7 +189,7 @@ smart_auto_hide = false
 
 [hooks]
 started = "first-apply-setup"
-theme_mode_changed = "noctalia msg wallpaper-next && refresh-vscode $NOCTALIA_THEME_MODE"
+theme_mode_changed = "refresh-vscode $NOCTALIA_THEME_MODE"
 
 [hot_corners]
 enabled = false
@@ -1417,9 +1417,11 @@ settings_expand_all_groups = true
     open_near_click_control_center = true
     open_near_click_launcher = false
     open_near_click_session = true
+    open_near_click_wallpaper = true
     transparency_mode = "glass"
     wallpaper_placement = "floating"
     wallpaper_position = "center"
+    wallpaper_show_names = false
 
     [shell.screen_corners]
     enabled = true
@@ -1520,34 +1522,38 @@ wallpaper_scheme = "m3-fruit-salad"
         output_path = "~/.vscode/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json"
 
 [wallpaper]
-directory_dark = "Pictures/Wallpapers/Dark"
-directory_light = "Pictures/Wallpapers/Light"
+directory = "Pictures/Wallpapers"
+directory_dark = ""
+directory_light = ""
 edge_smoothness = 0.1099999975413084
 transition = [ "stripes" ]
 transition_duration = 700
 transition_on_startup = true
 
+    [wallpaper.automation]
+    recursive = true
+
     [wallpaper.default]
-    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+    path = "Pictures/Wallpapers/dark-wallpaper.png"
 
     [wallpaper.last]
-    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+    path = "Pictures/Wallpapers/dark-wallpaper.png"
 
     [wallpaper.monitors.DP-1]
-    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+    path = "Pictures/Wallpapers/dark-wallpaper.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+    path = "Pictures/Wallpapers/dark-wallpaper.png"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "Pictures/Wallpapers/Light/wallpaper.png"
+    path = "Pictures/Wallpapers/light-wallpaper.png"
     theme_mode = "light"
     wallpaper_scheme = "m3-fruit-salad"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "Pictures/Wallpapers/Dark/wallpaper.png"
+    path = "Pictures/Wallpapers/dark-wallpaper.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-fruit-salad"
 
@@ -1644,6 +1650,7 @@ workspace_label_placement = "inside"
 
 [widget.todo]
 font_scale = 0.33000000000000002
+glyph = "list-check"
 show_label = false
 type = "nightwatch75/todo:todo"
 
