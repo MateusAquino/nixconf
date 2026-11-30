@@ -1,5 +1,4 @@
 include "host.kdl"
-include "noctalia.kdl"
 
 spawn-at-startup "noctalia"
 
@@ -246,7 +245,7 @@ window-rule {
 
 window-rule {
     match title="Steam Big Picture Mode"
-    match app-id="com-nuvio-app-MainKt"
+    match app-id="harbor"
 
     draw-border-with-background false
     open-fullscreen true
@@ -259,3 +258,5 @@ window-rule {
     draw-border-with-background false
     open-maximized-to-edges true
 }
+
+include "noctalia.kdl"

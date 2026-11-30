@@ -178,8 +178,8 @@ pinned = [
     "com.modrinth.ModrinthApp",
     "steam",
     "org.godotengine.Godot4.7",
+    "Harbor Beta",
     "dev.diegovsky.Riff",
-    "nuvio",
     "md.obsidian.Obsidian"
 ]
 radius = 30

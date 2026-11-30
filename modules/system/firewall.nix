@@ -18,6 +18,7 @@
         47984 # sunshine
         47989 # sunshine
         48010 # sunshine
+        11471 # harbor
       ];
 
       allowedUDPPorts = [
