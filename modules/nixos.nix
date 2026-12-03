@@ -140,8 +140,11 @@ in
         ];
 
         # The token is rendered from the configured provider at refresh time.
-        # Keep it out of /etc/nix/nix.conf: clients parse that file too, and the
-        # template is root-only. The daemon reads it through NIX_CONFIG instead.
+        # Keep it out of /etc/nix/nix.conf (world-readable). The daemon can read
+        # the root-only template directly; the user's Nix client cannot traverse
+        # the generation directory, so nix-access-tokens.service publishes a
+        # group-readable copy. The flake fetcher calls api.github.com from the
+        # client, so giving the token only to the daemon is not enough.
         systemd.services.nix-daemon.environment.NIX_CONFIG =
           "!include ${config.services.secretspec.templates.nix-access-tokens.path}";
 
@@ -164,8 +167,37 @@ in
 
           templates.nix-access-tokens = {
             content = "access-tokens = github.com=${config.services.secretspec.secrets.GITHUB_TOKEN.placeholder}\n";
-            mode = "0400";
-            units = [ "nix-daemon.service" ];
+            # The Nix client runs as the logged-in user, not as root. The
+            # SecretSpec generation directory itself is root-only, so the
+            # service below publishes this one file outside it.
+            owner = "root";
+            group = "users";
+            mode = "0440";
+            units = [ "nix-daemon.service" "nix-access-tokens.service" ];
+          };
+        };
+
+        # SecretSpec keeps /run/secretspec/current under a root-only generation
+        # directory. The Nix client runs as the user, so expose just the
+        # rendered access-tokens file at a stable, group-readable path.
+        systemd.services.nix-access-tokens = {
+          description = "Publish the SecretSpec GitHub token for Nix clients";
+          wantedBy = [ "multi-user.target" ];
+          wants = [ "secretspec.service" ];
+          after = [ "secretspec.service" ];
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+            UMask = "0077";
+            ExecStart = pkgs.writeShellScript "nix-access-tokens" ''
+              set -eu
+              src=/run/secretspec/current/templates/nix-access-tokens
+              dst=/run/nix-access-tokens
+              [ -r "$src" ] || exit 0
+              tmp="$dst.tmp"
+              ${pkgs.coreutils}/bin/install -m 0440 -o root -g users "$src" "$tmp"
+              ${pkgs.coreutils}/bin/mv -f "$tmp" "$dst"
+            '';
           };
         };
 
@@ -203,6 +235,10 @@ in
 
         environment.sessionVariables = {
           ERL_AFLAGS = "-kernel shell_history enabled";
+          # Make flake updates authenticated for the user's Nix client too.
+          # Missing includes are ignored by Nix, so this is safe before the
+          # first SecretSpec refresh.
+          NIX_CONFIG = "!include /run/nix-access-tokens";
         };
 
         nix.gc = {
