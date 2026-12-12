@@ -1,17 +1,15 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
   flake.nixosModules.steam = { config, pkgs, ... }: {
-    nixpkgs.overlays = [
-      inputs.millennium.overlays.default
-    ];
 
     hardware.steam-hardware.enable = true;
 
     programs = {
       gamemode.enable = true;
+
       steam = {
         enable = true;
         extest.enable = true;
-        package = pkgs.millennium-steam;
+        package = pkgs.steamWithMillennium;
       };
     };
 
