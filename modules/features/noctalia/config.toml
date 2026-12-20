@@ -1521,6 +1521,10 @@ wallpaper_scheme = "m3-fruit-salad"
         input_path = "templates/vscode/NoctaliaTheme-color-theme.json"
         output_path = "~/.vscode/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json"
 
+        [theme.templates.user.antigravity]
+        input_path = "templates/antigravity/NoctaliaTheme-color-theme.json"
+        output_path = "~/.antigravity-ide/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json"
+
 [wallpaper]
 directory = "Pictures/Wallpapers"
 directory_dark = ""

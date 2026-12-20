@@ -29,15 +29,24 @@ let
     let
       fullPath = if parent == "" then path else "${parent}/${path}";
       dirs = parentPaths fullPath;
-      mkDir = dir: "d ${normalizePath user.home}/${dir} 0755 ${user.name} ${user.group or "users"} - -";
+      mkDir = dir: "d ${quotePath "${normalizePath user.home}/${dir}"} 0755 ${user.name} ${user.group or "users"} - -";
     in
     map mkDir dirs ++ concatMap (entry: entry user fullPath) (lib.flatten contents);
 
   normalizePath = path: lib.removeSuffix "/" path;
 
+  # tmpfiles.d fields are whitespace-separated; paths containing whitespace or
+  # quotes must be C-style quoted (systemd supports quoted fields).
+  quotePath =
+    path:
+    if builtins.match ".*[[:space:]\"\\\\].*" path != null then
+      builtins.toJSON path
+    else
+      path;
+
   targetPath =
     user: path: name:
-    "${normalizePath user.home}/${lib.removePrefix "/" path}/${name}";
+    quotePath "${normalizePath user.home}/${lib.removePrefix "/" path}/${name}";
 
   file =
     strategy: mode: src: destName: user: path:

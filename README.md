@@ -28,7 +28,7 @@ Here are some details about my setup:
 - **Terminal** • [Ghostty](https://ghostty.org/) 👻 spooky!
 - **Bootloader** • [Limine](https://github.com/limine-bootloader/limine) 🪐 fast!
 - **Web Browsing** • [Zen](https://zen-browser.app/) 🌎 calmer!
-- **Coding** • [OpenCode](https://opencode.ai/), [Code](https://code.visualstudio.com/) 🖥️ work!
+- **Coding** • [OpenCode](https://opencode.ai/), [Code](https://code.visualstudio.com/), [Antigravity](https://antigravity.google/) 🖥️ work!
 - **File Manager** • [Nautilus](https://apps.gnome.org/pt-BR/Nautilus/) 🔖 gnome?!
 - **Video Player** • [Celluloid](https://celluloid-player.github.io/) 🎥 mpv frontend!
 - **Music Player** • [Riff](https://flathub.org/en/apps/dev.diegovsky.Riff) 🎧 spotify!
@@ -146,12 +146,13 @@ As this is my **personal configuration**, you might want to change some of the f
 
 ## <img alt="📟" title=":commands:" src="assets/repo/commands.gif"> Commands
 
-If you've made unreproducible changes to the configuration, you can export the current state of Niri, Noctalia and Code to a fork of this repository for your own use.
+If you've made unreproducible changes to the configuration, you can export the current state of Niri, Noctalia, Code and Antigravity to a fork of this repository for your own use.
 
 ```rust
 nix run .#export-niri
 nix run .#export-noctalia
 nix run .#export-vscode
+nix run .#export-antigravity
 ```
 
 You can also run a disposable snapshot of the current configuration, or create a VM image in the current directory for testing your configuration in a fresh environment. The VM can be run with SDL and OpenGL support:

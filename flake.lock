@@ -203,11 +203,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796654954,
-        "narHash": "sha256-Tf7eXLLncfhVEtaPbxxTm2MNfnRowwxzr4URWqJSj3Y=",
+        "lastModified": 1797708641,
+        "narHash": "sha256-WiV0yM1eVG3c6lqX8soLigsef7cg23MYMpbimGygRIk=",
         "owner": "MateusAquino",
         "repo": "secretspec",
-        "rev": "7ce44e722a313dbb77d1039c916bda68b98b7ebd",
+        "rev": "cb4849f895947959b96301abad5bced3c11408b4",
         "type": "github"
       },
       "original": {
