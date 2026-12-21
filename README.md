@@ -15,21 +15,21 @@ https://github.com/user-attachments/assets/4f1b3378-76e8-4de5-9235-c77424a39fc2
 
 <img src="assets/repo/themes.png" alt="minimal" align="right" width="370px"/>
 
-This is my **personal** dendritic NixOS configuration for my favorite Niri window manager  
+This is my **personal** dendritic NixOS configuration for my favorite Umbriel Wayland compositor
 with Noctalia shell and some apps too.
 
 I hope you understand everything here <img alt="😉" title=":derp:" src="assets/repo/derp.gif">
 
 Here are some details about my setup:
 
-- **Window Manager** • [Niri](https://github.com/niri-wm/niri) 🔥 scrollable-tilings!
+- **Wayland Compositor** • [Umbriel](https://github.com/noctalia-dev/umbriel) 🔥 scrollable-tilings!
 - **Desktop Shell** • [Noctalia](https://noctalia.dev/) 🦉 for wayland!
 - **Terminal Shell** • [Fish](https://fishshell.com/) 🐟 with [starship](https://starship.rs/) 🚀 prompt!
 - **Terminal** • [Ghostty](https://ghostty.org/) 👻 spooky!
 - **Bootloader** • [Limine](https://github.com/limine-bootloader/limine) 🪐 fast!
 - **Web Browsing** • [Zen](https://zen-browser.app/) 🌎 calmer!
 - **Coding** • [OpenCode](https://opencode.ai/), [Code](https://code.visualstudio.com/), [Antigravity](https://antigravity.google/) 🖥️ work!
-- **File Manager** • [Nautilus](https://apps.gnome.org/pt-BR/Nautilus/) 🔖 gnome?!
+- **File Manager** • [Luciole](https://github.com/noctalia-dev/luciole) 🔖 folders!
 - **Video Player** • [Celluloid](https://celluloid-player.github.io/) 🎥 mpv frontend!
 - **Music Player** • [Riff](https://flathub.org/en/apps/dev.diegovsky.Riff) 🎧 spotify!
 - **Knowledge Base** • [Obsidian](https://obsidian.md/) 📚 note-taking!
@@ -146,14 +146,17 @@ As this is my **personal configuration**, you might want to change some of the f
 
 ## <img alt="📟" title=":commands:" src="assets/repo/commands.gif"> Commands
 
-If you've made unreproducible changes to the configuration, you can export the current state of Niri, Noctalia, Code and Antigravity to a fork of this repository for your own use.
+If you've made unreproducible changes to the configuration, you can export the current state of Umbriel, Noctalia, Code and Antigravity to a fork of this repository for your own use.
 
 ```rust
-nix run .#export-niri
+nix run .#export-umbriel
 nix run .#export-noctalia
+nix run .#export-luciole
 nix run .#export-vscode
 nix run .#export-antigravity
 ```
+
+`export-noctalia` also exports the Luciole `config.toml`/`settings.toml` seeds. All app configs are seeded on first activation and not overwritten afterwards, so manual edits survive rebuilds.
 
 You can also run a disposable snapshot of the current configuration, or create a VM image in the current directory for testing your configuration in a fresh environment. The VM can be run with SDL and OpenGL support:
 
@@ -165,11 +168,9 @@ nix run .#vm -- -display sdl,gl=on
 
 ## <img alt="🤓" title=":plugins:" src="assets/repo/plugins.gif"> Noctalia Plugins
 
-### [Keymap](https://noctalia.dev/plugins/community/keymap)
+### Keybinds and Noctalia Plugins
 
-Every keybinding is defined in Niri's config at `~/.config/niri/config.kdl` (which is seeded from `modules/features/niri/config.kdl`) and can be viewed using Keymap, including from the plugins below, to open it, press `F1`:
-
-<img src="assets/repo/keybinds.png" alt="keymap" align="center" width="100%"/>
+Every keybinding is defined in Umbriel's config at `~/.config/umbriel/config.toml` (seeded from `modules/features/umbriel/config.toml`). Press `F1` to open the [Umbriel Keybinds](https://noctalia.dev/plugins/community/umbriel-keybinds) panel. The deprecated Keymap plugin only supports Niri/Hyprland/MangoWC, so it was removed.
 
 ### Other Utilities
 
@@ -194,12 +195,13 @@ Most of the applications in this repository are themed with Noctalia's [theming 
 - Steam (Millenium)
 - Obsidian
 - Starship
-- Niri
+- Umbriel
+- Luciole
 - Yazi
 - Gum
 - Bat
 - OBS
-- GNOME apps / GTK 3 and 4 (from Noctalia's Templates), eg.: Nautilus, Riff (spotify), Celluloid, etc.
+- GNOME apps / GTK 3 and 4 (from Noctalia's Templates), eg.: Riff (spotify), Celluloid, etc.
 
 <i>Maybe I might improve this section with a gallery later :)</i>
 

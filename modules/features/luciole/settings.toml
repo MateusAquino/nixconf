@@ -1,0 +1,12 @@
+schema_version = 1
+
+[browser]
+background_opacity = 1.0
+density = "comfortable"
+list_icon_size = 32
+preview_width = 359
+show_backups = true
+show_hidden = true
+show_preview = false
+show_sidebar = true
+view_mode = "grid"

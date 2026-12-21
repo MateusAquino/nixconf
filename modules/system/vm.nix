@@ -58,7 +58,7 @@
             services.getty.autologinUser = "demo-vm";
             environment.loginShellInit = ''
               if [ "$(tty)" = "/dev/tty1" ]; then
-                exec niri-session -l
+                exec start-umbriel
               fi
             '';
           }

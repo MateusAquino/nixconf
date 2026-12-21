@@ -11,7 +11,7 @@
       with self.tmpfiles;
       install config.normalUsers [
         (directory ".config/noctalia" [
-          (enforce 0644 ./config.toml)
+          (seed 0644 ./config.toml)
 
           (directory "templates" [
             (enforce 0644 "${self}/assets/user/templates/current-theme.fish")
@@ -77,9 +77,20 @@
           greeter_sync="/etc/nixos/modules/features/noctalia/sync.toml"
           sudo cp /var/lib/noctalia-greeter/sync.toml $greeter_sync
 
+          luciole_dir="/etc/nixos/modules/features/luciole"
+          if [ -d "$luciole_dir" ] && [ -f "$HOME/.config/luciole/config.toml" ]; then
+            cp "$HOME/.config/luciole/config.toml" "$luciole_dir/config.toml"
+            if [ -f "$HOME/.config/luciole/settings.toml" ]; then
+              cp "$HOME/.config/luciole/settings.toml" "$luciole_dir/settings.toml"
+            fi
+          fi
+
           echo "Exported Noctalia config to:"
           echo "  $out"
           echo "  $greeter_sync"
+          echo "Exported Luciole config to:"
+          echo "  $luciole_dir/config.toml"
+          echo "  $luciole_dir/settings.toml"
         '';
       };
     };

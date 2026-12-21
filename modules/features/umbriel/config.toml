@@ -1,0 +1,291 @@
+# Split configuration: machine-specific monitors/keyboard live in host.toml
+# (generated from hosts/<host>/dotfiles-configuration.nix).
+# Noctalia's Umbriel template writes noctalia.toml next to this file and
+# reloads it automatically.
+[include]
+files = [ "host.toml" ]
+
+[include.optional]
+files = [ "noctalia-shaders.toml", "noctalia.toml"]
+
+# ==============================================================================
+# General
+# Noctalia owns wallpapers, panels, lockscreen and theming.
+[general]
+autostart = [ "noctalia" ]
+# Niri had "hotkey-overlay { skip-at-startup }".
+show_cheatsheet = false
+
+# ==============================================================================
+# Events (migrated from Niri switch-events)
+[events]
+lid_close = "noctalia msg session lock-and-suspend"
+
+# ==============================================================================
+# Input (migrated from Niri input block)
+[input]
+# Niri toggled floating by right-clicking while moving a window with Mod+left.
+window_drag_toggle = "floating"
+
+[input.focus]
+# Niri: focus-follows-mouse max-scroll-amount="40%"
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.4
+hover_raises = false
+refocus_raises = false
+
+[input.cursor]
+# Niri: cursor { xcursor-theme "WinSur-white" }
+theme = "WinSur-white"
+# Niri: warp-mouse-to-focus mode="center-xy"
+follows_focus = true
+
+[input.mouse]
+# Niri: mouse { accel-speed -0.6; accel-profile "flat"; }
+accel_profile = "flat"
+sensitivity = -0.6
+
+[input.keyboard]
+# Niri: keyboard { repeat-delay 250; repeat-rate 35; numlock; }
+# layout/variant are generated into host.toml from services.xserver.xkb.
+repeat_delay = 250
+repeat_rate = 35
+numlock_toggle = true
+
+# ==============================================================================
+# Appearance (migrated from Niri prefer-no-csd, layout, window-rule)
+[appearance]
+prefer_no_csd = true
+# Niri: focus-ring { off; } and no border configured.
+border_width = 0
+outer_border_width = 0
+# Niri: window-rule { geometry-corner-radius 16; clip-to-geometry true; }
+corner_radius = 16
+
+# Noctalia recommended compositor blur settings.
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.1
+
+# Niri: shadow { on; softness 25; spread 4; color "#000000a0"; }
+[appearance.shadow]
+enabled = true
+softness = 25
+offset_x = 0
+offset_y = 5
+
+[colors]
+# Niri: layout { background-color "#000000"; }
+backdrop = "#000000FF"
+# Niri shadow color "#000000a0". Noctalia's template leaves colors.shadow alone.
+shadow = "#000000A0"
+
+# ==============================================================================
+# Layout (migrated from Niri layout block)
+[layout]
+mode = "scrolling"
+# Niri: gaps 10
+gap = 10
+
+[layout.scrolling]
+# Matches Niri's default 50% column width and left-aligned underfull strip.
+default_extent_fraction = 0.5
+center_underfull_strip = false
+
+# ==============================================================================
+# Overview (migrated from Niri overview block)
+[overview]
+# Niri: overview { zoom 0.65; }
+zoom = 0.65
+# Hide keyboard-focus shortcut badges and window title captions on cards.
+shortcuts = false
+titles = false
+# Keep right-button drag panning inside the overview, like Niri.
+right_button_pan = true
+
+# Niri opened the overview when the pointer reached the top-left corner.
+[hot_corners.top_left]
+enabled = true
+delay_ms = 0
+action = "overview-open"
+
+# ==============================================================================
+# Keybinds (migrated from Niri ~/.config/niri/config.kdl)
+# Defining [keybinds] replaces Umbriel's packaged defaults, so every active
+# bind is listed here. "Mod" is Super natively (and Alt when run nested).
+[keybinds]
+# Umbriel Config GUI keybind groups: {"groups":["⏻   Session","   Noctalia","   Windows","󱣰   Navigation","󰉓   Workspaces","󱃻   Applications","   Media","󰗢   Other"],"assignments":{"F1":"⏻   Session","Mod+N":"⏻   Session","Ctrl+Alt+Shift+N":"⏻   Session","Mod+L":"⏻   Session","Mod+Return":"   Noctalia","Mod+R":"   Noctalia","Mod+S":"   Noctalia","Mod+Shift+S":"   Noctalia","Mod+Ctrl+Shift+S":"   Noctalia","Mod+G":"   Noctalia","Mod+P":"   Noctalia","Mod+V":"   Noctalia","Mod+Slash":"   Noctalia","XF86Calculator":"   Noctalia","Mod+W":"   Windows","Alt+F4":"   Windows","Mod+F":"   Windows","Mod+F11":"   Windows","Mod+Shift+F11":"   Windows","Mod+Shift+F":"   Windows","Mod+Shift+C":"   Windows","Alt+Tab":"󱣰   Navigation","Alt+Shift+Tab":"󱣰   Navigation","Mod+Tab":"󱣰   Navigation","Mod+Left":"󱣰   Navigation","Mod+Right":"󱣰   Navigation","Mod+Up":"󱣰   Navigation","Mod+Down":"󱣰   Navigation","Mod+Shift+Left":"󱣰   Navigation","Mod+Shift+Right":"󱣰   Navigation","Mod+Shift+Up":"󱣰   Navigation","Mod+Shift+Down":"󱣰   Navigation","Mod+Ctrl+Left":"󱣰   Navigation","Mod+Ctrl+Right":"󱣰   Navigation","Mod+Ctrl+Up":"󱣰   Navigation","Mod+Ctrl+Down":"󱣰   Navigation","Mod+Shift+WheelDown":"󱣰   Navigation","Mod+Shift+WheelUp":"󱣰   Navigation","Mod+1":"󰉓   Workspaces","Mod+2":"󰉓   Workspaces","Mod+3":"󰉓   Workspaces","Mod+4":"󰉓   Workspaces","Mod+5":"󰉓   Workspaces","Mod+6":"󰉓   Workspaces","Mod+7":"󰉓   Workspaces","Mod+8":"󰉓   Workspaces","Mod+9":"󰉓   Workspaces","Mod+Shift+1":"󰉓   Workspaces","Mod+Shift+2":"󰉓   Workspaces","Mod+Shift+3":"󰉓   Workspaces","Mod+Shift+4":"󰉓   Workspaces","Mod+Shift+5":"󰉓   Workspaces","Mod+Shift+6":"󰉓   Workspaces","Mod+Shift+7":"󰉓   Workspaces","Mod+Shift+8":"󰉓   Workspaces","Mod+Shift+9":"󰉓   Workspaces","Mod+WheelDown":"󰉓   Workspaces","Mod+WheelUp":"󰉓   Workspaces","Mod+T":"󱃻   Applications","Mod+Z":"󱃻   Applications","Mod+D":"󱃻   Applications","Mod+C":"󱃻   Applications","Mod+E":"󱃻   Applications","Mod+M":"󱃻   Applications","Mod+XF86AudioRaiseVolume":"   Media","Mod+XF86AudioLowerVolume":"   Media","XF86AudioRaiseVolume":"   Media","XF86AudioLowerVolume":"   Media","XF86AudioMute":"   Media","XF86AudioPlay":"   Media","XF86AudioNext":"   Media","XF86AudioPrev":"   Media","XF86MonBrightnessUp":"󰗢   Other","XF86MonBrightnessDown":"󰗢   Other","Mod":"   Noctalia"}}
+# --- Session ---
+# Noctalia's Umbriel Keybinds panel (replaces the Niri-only Keymap plugin).
+"F1" = { action = "spawn noctalia msg panel-toggle soul/umbriel-keybinds:panel", repeat = false }
+"Mod+N" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Ctrl+Alt+Shift+N" = { action = "session-quit skip-confirmation", repeat = false }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+
+# --- Noctalia ---
+# Modifier-only bind: tapping Super alone toggles the dock on release.
+"Mod" = "spawn noctalia msg dock-toggle"
+"Mod+Return" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+R" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Ctrl+Shift+S" = { action = "spawn noctalia msg plugin alexander/screen-toolkit:service all toggle", repeat = false }
+"Mod+G" = { action = "spawn noctalia msg panel-toggle oldirtty/color_picker:panel", repeat = false }
+"Mod+P" = { action = "spawn noctalia msg panel-toggle thepunkoff/pomodoro:panel", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-open clipboard", repeat = false }
+"Mod+Slash" = { action = "spawn noctalia msg panel-toggle launcher '/emo '", repeat = false }
+"XF86Calculator" = { action = "spawn noctalia msg panel-toggle launcher '/calc '", repeat = false }
+
+# --- Windows ---
+"Mod+W" = { action = "window-close", repeat = false }
+"Alt+F4" = { action = "window-close", repeat = false }
+# Niri: maximize-column
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+# Niri: fullscreen-window
+"Mod+F11" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F11" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+# Niri: toggle-window-floating
+"Mod+Shift+F" = { action = "window-toggle-floating", repeat = false }
+# Niri: center-window. column-center centres tiled columns; for floating windows
+# bind "Mod+Shift+C" to "window-center" instead if you prefer that.
+"Mod+Shift+C" = "column-center"
+
+# --- Navigation ---
+# Niri recent-windows Alt+Tab previews -> Noctalia window switcher.
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+# Niri: toggle-overview
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Ctrl+Left" = "window-consume-or-expel-left"
+"Mod+Ctrl+Right" = "window-consume-or-expel-right"
+# Niri: consume-window-into-column / expel-window-from-column
+"Mod+Ctrl+Up" = "window-consume-from-right"
+"Mod+Ctrl+Down" = "window-consume-or-expel-right"
+# Niri: focus-column-right / focus-column-left via wheel
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+
+# --- Workspaces ---
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+WheelDown" = "workspace-next"
+"Mod+WheelUp" = "workspace-previous"
+
+# --- Applications ---
+"Mod+T" = { action = "spawn ghostty", repeat = false }
+"Mod+Z" = { action = "spawn zen", repeat = false }
+"Mod+D" = { action = "spawn discord", repeat = false }
+"Mod+C" = { action = "spawn code", repeat = false }
+# Niri: spawn "nautilus" -> replaced by Luciole.
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+M" = { action = "spawn flatpak run dev.diegovsky.Riff", repeat = false }
+
+# --- Media ---
+"Mod+XF86AudioRaiseVolume" = { action = "spawn set-speaker alsa_output.pci-0000_01_00.1.hdmi-stereo-extra1", allow_when_locked = true, repeat = false }
+"Mod+XF86AudioLowerVolume" = { action = "spawn set-speaker alsa_output.usb-HP__Inc_HyperX_Cloud_II_Wireless_0-00.analog-stereo", allow_when_locked = true, repeat = false }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+
+# --- Other ---
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# ==============================================================================
+# Window rules (migrated from Niri window-rule blocks)
+# Let windows use blur where they have transparency (needed for glass themes).
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+# Float Noctalia settings with the same size Niri gave it.
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.Noctalia$'
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+# Noctalia portal windows.
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.UmbrielSharePicker$'
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.UmbrielShortcuts$'
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# Niri: satty (screen annotation) floating at 80% x 70%.
+[[window_rule]]
+match.app_id = '^com\.gabm\.satty$'
+default_floating = true
+default_floating_size = { width = 0.8, height = 0.7 }
+
+# Niri: open-maximized true for these applications.
+[[window_rule]]
+match.app_id = [ '^Godot$', '^dev\.diegovsky\.Riff$', '^modrinth-app-wrapped$', '^steam$' ]
+default_maximize = true
+
+# Niri: Steam Big Picture Mode and Harbor open fullscreen.
+[[window_rule]]
+match.title = '^Steam Big Picture Mode$'
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = '^harbor$'
+default_fullscreen = true
+
+# Niri: QEMU opens maximized to edges.
+[[window_rule]]
+match.app_id = [ '^qemu$', '^\.qemu-system-x86_64-wrapped$' ]
+default_maximize_to_edges = true
+
+# Picture-in-Picture floats in the bottom right corner.
+[[window_rule]]
+match.title = '^(Picture-in-Picture|Picture in picture)$'
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# ==============================================================================
+# Layer rules: Noctalia bars, panels, dock, notifications, OSD, window switcher
+# and desktop widgets opt into compositor blur (matches Noctalia docs).
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-[^"]*)$'
+blur = true
+blur_ignore_alpha = 0.6
+blur_optimized = false
+blur_popups = true

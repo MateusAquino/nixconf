@@ -9,7 +9,7 @@ enable_sounds = true
 order = [ "default", "top", "right", "bot" ]
 
     [bar.bot]
-    background_opacity = 0.84999998100101948
+    background_opacity = 0.99999997764825821
     center = []
     enabled = true
     end = []
@@ -25,11 +25,12 @@ order = [ "default", "top", "right", "bot" ]
         left = "dock-toggle"
 
     [bar.default]
-    background_opacity = 0.84999998100101948
+    background_opacity = 0.99999997764825821
     center = [
         "custom_button_3",
         "custom_button_4",
         "clipboard",
+        "bar_2",
         "notifications",
         "bluetooth",
         "battery",
@@ -57,7 +58,7 @@ order = [ "default", "top", "right", "bot" ]
         padding = 12.0
 
     [bar.right]
-    background_opacity = 0.84999998100101948
+    background_opacity = 0.99999997764825821
     center = []
     enabled = true
     end = []
@@ -73,7 +74,7 @@ order = [ "default", "top", "right", "bot" ]
         left = "panel-open control-center notifications"
 
     [bar.top]
-    background_opacity = 0.84999998100101948
+    background_opacity = 0.99999997764825821
     center = []
     enabled = true
     end = []
@@ -157,7 +158,7 @@ widget_order = [ "desktop-widget-0000000000000001" ]
 
 [dock]
 active_monitor_only = true
-background_opacity = 0.84999998100101948
+background_opacity = 0.99999997764825821
 cross_axis_padding = 8
 enabled = false
 icon_size = 44
@@ -169,7 +170,7 @@ layer = "overlay"
 magnification_scale = 1.4000000059604645
 main_axis_padding = 18
 pinned = [
-    "org.gnome.Nautilus",
+    "dev.noctalia.luciole",
     "zen",
     "com.mitchellh.ghostty",
     "ai.opencode.desktop",
@@ -269,7 +270,6 @@ widget_order = [
     "lockscreen-widget-0000000000000028",
     "lockscreen-widget-0000000000000029",
     "lockscreen-widget-000000000000002c",
-    "lockscreen-widget-000000000000002d",
     "lockscreen-widget-0000000000000030",
     "lockscreen-widget-000000000000002e",
     "lockscreen-widget-000000000000002f",
@@ -283,7 +283,8 @@ widget_order = [
     "lockscreen-widget-0000000000000038",
     "lockscreen-widget-0000000000000039",
     "lockscreen-widget-000000000000003a",
-    "lockscreen-login-box@HDMI-A-1"
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-widget-000000000000003b"
 ]
 
     [lockscreen_widgets.grid]
@@ -1066,7 +1067,7 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-000000000000002c]
     box_height = 21.89453125
     box_width = 172.0068359375
-    cx = 891.3961181640625
+    cx = 890.5992431640625
     cy = 770.3984375
     output = "DP-1"
     placement_height = 1440.0
@@ -1095,7 +1096,7 @@ widget_order = [
         background = false
         font_family = "DroidSansM Nerd Font Mono"
         shadow = false
-        title = "WM   : Niri"
+        title = "WM   : Umbriel"
 
     [lockscreen_widgets.widget.lockscreen-widget-000000000000002e]
     box_height = 139.6015625
@@ -1232,8 +1233,8 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000035]
     box_height = 21.89453125
     box_width = 149.07258605957031
-    cx = 879.29705810546875
-    cy = 707.083984375
+    cx = 880.33135986328125
+    cy = 705.8984375
     output = "DP-1"
     placement_height = 1440.0
     placement_width = 2560.0
@@ -1341,6 +1342,23 @@ widget_order = [
         shadow = false
         title = "O"
 
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000003b]
+    box_height = 24.0
+    box_width = 152.0
+    cx = 885.59765625
+    cy = 736.80078125
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000003b.settings]
+        background = false
+        font_family = "DroidSansM Nerd Font Mono"
+        shadow = false
+        title = "WM   : Umbriel"
+
 [nightlight]
 enabled = true
 temperature_night = 5000
@@ -1365,18 +1383,15 @@ selected-ocr-lang = "eng+por"
 [plugin_settings."avivbintangaringga/nix-monitor"]
 update_command = "sudo nix flake update --flake /etc/nixos && sudo nixos-rebuild switch && flatpak update -y"
 
-[plugin_settings."blackbartblues/keymap"]
-alt_color = "error"
-alt_text_color = "on_error"
-compositor = "niri"
-merge_similar = true
-show_undescribed = false
-
 [plugin_settings."noctalia/screen_recorder"]
 audio_source = "both"
 
 [plugin_settings."oldirtty/color_picker"]
 panel_position = "bottom_center"
+
+[plugin_settings."soul/umbriel-keybinds"]
+card_columns = 3
+wrap_text = false
 
 [plugin_settings."thepunkoff/pomodoro"]
 panel_placement = "floating"
@@ -1389,8 +1404,9 @@ enabled = [
     "alexander/screen-toolkit",
     "nightwatch75/todo",
     "avivbintangaringga/nix-monitor",
-    "blackbartblues/keymap",
-    "oldirtty/color_picker"
+    "oldirtty/color_picker",
+    "soul/umbriel-keybinds",
+    "noctalia/umbriel-companion"
 ]
 
 [shell]
@@ -1401,6 +1417,7 @@ font_family = "Google Sans Flex"
 password_style = "random"
 polkit_agent = true
 settings_expand_all_groups = true
+umbriel_audio_provider_enabled = true
 
     [shell.launcher]
     category_icons_only = true
@@ -1418,7 +1435,7 @@ settings_expand_all_groups = true
     open_near_click_launcher = false
     open_near_click_session = true
     open_near_click_wallpaper = true
-    transparency_mode = "glass"
+    transparency_mode = "solid"
     wallpaper_placement = "floating"
     wallpaper_position = "center"
     wallpaper_show_names = false
@@ -1493,8 +1510,12 @@ source = "wallpaper"
 wallpaper_scheme = "m3-fruit-salad"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "ghostty", "niri", "starship" ]
+    builtin_ids = [ "gtk3", "gtk4", "ghostty", "umbriel", "luciole", "starship" ]
     community_ids = [ "zen-browser", "discord", "obs", "bat", "yazi" ]
+
+        [theme.templates.user.antigravity]
+        input_path = "templates/antigravity/NoctaliaTheme-color-theme.json"
+        output_path = "~/.antigravity-ide/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json"
 
         [theme.templates.user.gum-format]
         input_path = "templates/gum/format.json"
@@ -1520,10 +1541,6 @@ wallpaper_scheme = "m3-fruit-salad"
         [theme.templates.user.vscode_code]
         input_path = "templates/vscode/NoctaliaTheme-color-theme.json"
         output_path = "~/.vscode/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json"
-
-        [theme.templates.user.antigravity]
-        input_path = "templates/antigravity/NoctaliaTheme-color-theme.json"
-        output_path = "~/.antigravity-ide/extensions/noctalia.noctaliatheme-0.0.5/themes/NoctaliaTheme-color-theme.json"
 
 [wallpaper]
 directory = "Pictures/Wallpapers"
@@ -1561,9 +1578,36 @@ transition_on_startup = true
     theme_mode = "dark"
     wallpaper_scheme = "m3-fruit-salad"
 
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "Pictures/Wallpapers/wallhaven-jerok5.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-tonal-spot"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "Pictures/Wallpapers/anime-style-galaxy-background.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "Pictures/Wallpapers/fantasy-anime-style-scene.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "Pictures/Wallpapers/anime-moon-landscape.jpg"
+    theme_mode = "light"
+    wallpaper_scheme = "m3-content"
+
 [widget.active_window]
 color = "surface"
 font_family = "FreeSerif"
+
+[widget.bar_2]
+type = "noctalia/umbriel-companion:bar"
 
 [widget.brightness]
 enabled = false
@@ -1610,7 +1654,7 @@ glyph = "theme-mode"
 type = "custom_button"
 
     [widget.custom_button_4.actions]
-    left = "exec niri msg action do-screen-transition -d 250 && noctalia msg theme-mode-toggle"
+    left = "exec noctalia msg theme-mode-toggle"
 
 [widget.launcher]
 enabled = false

@@ -173,7 +173,10 @@ in
             owner = "root";
             group = "users";
             mode = "0440";
-            units = [ "nix-daemon.service" "nix-access-tokens.service" ];
+            units = [
+              "nix-daemon.service"
+              "nix-access-tokens.service"
+            ];
           };
         };
 
@@ -201,7 +204,8 @@ in
           };
         };
 
-        nix.settings.max-jobs = 2;
+        nix.settings.max-jobs = 8;
+        nix.settings.cores = 2;
 
         environment.systemPackages = with pkgs; [
           libdisplay-info

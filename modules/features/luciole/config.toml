@@ -1,0 +1,145 @@
+# Luciole base configuration (declarative, managed by Nix).
+#
+# Precedence: built-in defaults < config.toml (this file) < settings.toml
+# (written by Luciole's in-app Settings). Test changes live with Ctrl+, or by
+# editing ~/.config/luciole/config.toml directly; in-app Settings overrides go
+# to ~/.config/luciole/settings.toml and can be removed with Settings -> Reset
+# All Settings. Palette comes from Noctalia's builtin "luciole" template in
+# ~/.config/luciole/colors.toml.
+schema_version = 1
+
+[browser]
+# --- View / typography -------------------------------------------------------
+# "grid" is the closest to Nautilus' icon view; try "list" or "miller" too.
+view_mode = "grid"
+density = "compact"
+grid_icon_size = 128
+list_icon_size = 24
+miller_icon_size = 24
+filename_truncation = "middle"
+date_format = "friendly"
+time_format = "24h"
+show_emblems = true
+selection_gutters = false
+show_hidden = false
+show_backups = false
+always_show_tab_bar = false
+center_tabs = true
+always_show_status_bar = false
+
+# --- Menus -------------------------------------------------------------------
+compact_menus = true
+context_menu_icons = true
+
+# --- Minimal toolbar ---------------------------------------------------------
+# Hidden actions remain available from shortcuts and the main menu.
+show_close_buttons = true
+show_sidebar_button = true
+show_parent_button = false
+show_new_folder_button = false
+show_sort_button = false
+show_view_switch = true
+operations_button = "busy"
+
+# --- Window frame and palette ------------------------------------------------
+# use_ssd = true lets Umbriel draw the frame/border; set false to get Luciole's
+# own title bar (also nice when testing a more standalone look).
+use_ssd = true
+show_folder_in_title = true
+# "auto" follows Noctalia's palette from colors.toml; "dark"/"light" force it.
+color_scheme = "auto"
+# 0.0 (transparent) .. 1.0 (opaque). Lower values show Umbriel's blur behind it.
+background_opacity = 0.86
+# 0.0 (square) .. 2.0 (extra rounded).
+corner_radius_scale = 1.5
+
+# --- Behavior ----------------------------------------------------------------
+activation_mode = "double_click"
+typing_mode = "search"
+drop_action = "menu"
+browse_archives = true
+confirm_permanent_deletion = true
+confirm_drive_removal = true
+show_permanent_deletion = false
+switch_to_new_tab = true
+restore_last_window = false
+single_window = false
+terminal_command = "ghostty"
+
+# --- Sidebar -----------------------------------------------------------------
+show_sidebar = true
+sidebar_width = 216
+sidebar_tree = false
+show_drives = true
+show_network = true
+show_recent = true
+remember_recent = true
+
+# --- List / preview / thumbnails --------------------------------------------
+expandable_folders = false
+calculate_folder_sizes = true
+show_preview = true
+preview_width = 320
+miller_column_width = 260
+miller_show_parents = true
+thumbnail_policy = "local"
+
+# ==============================================================================
+# Presets to try (copy values into [browser] above, or change them live under
+# Settings -> Appearance / Views; only the lines that differ are listed).
+#
+# 1) Minimal list (closest to a clean, quiet file list)
+#    view_mode = "list"
+#    density = "compact"
+#    list_icon_size = 20
+#    show_preview = false
+#    show_emblems = false
+#    context_menu_icons = false
+#    always_show_tab_bar = false
+#    background_opacity = 0.92
+#    corner_radius_scale = 1.25
+#
+# 2) Glass grid (default above: airy, colorful, Noctalia palette + blur)
+#    view_mode = "grid"
+#    grid_icon_size = 128
+#    density = "compact"
+#    show_preview = true
+#    background_opacity = 0.86
+#    corner_radius_scale = 1.5
+#    always_show_tab_bar = false
+#
+# 3) Compact power-user (maximum density, tree sidebar, no preview)
+#    view_mode = "list"
+#    density = "compact"
+#    list_icon_size = 20
+#    show_preview = false
+#    show_sidebar = true
+#    sidebar_width = 180
+#    sidebar_tree = true
+#    expandable_folders = true
+#    operations_button = "busy"
+#
+# 4) Nautilus-like (familiar GNOME-ish defaults, opaque and roomier)
+#    view_mode = "grid"
+#    grid_icon_size = 96
+#    density = "comfortable"
+#    use_ssd = false
+#    sidebar_tree = true
+#    show_parent_button = true
+#    show_new_folder_button = true
+#    show_sort_button = true
+#    show_view_switch = true
+#    operations_button = "always"
+#    show_preview = false
+#    background_opacity = 1.0
+#    corner_radius_scale = 1.0
+#
+# 5) Gallery (bigger thumbnails, comfortable spacing, wider preview)
+#    view_mode = "grid"
+#    grid_icon_size = 160
+#    density = "comfortable"
+#    show_preview = true
+#    preview_width = 380
+#    background_opacity = 0.84
+#    corner_radius_scale = 1.75
+# ==============================================================================

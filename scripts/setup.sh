@@ -71,7 +71,7 @@ usage: nixconf-setup [options]
   --provider-only   Only configure the SecretSpec provider.
   --nixos-dir DIR   Source of configuration.nix/hardware-configuration.nix.
                     Defaults to /etc/nixos.
-  --vm              Preset a virtual-machine display and skip niri detection.
+  --vm              Preset a virtual-machine display and skip Umbriel detection.
   -h, --help        Show this help.
 
 With an existing hosts/<host> entry, values are loaded from the current NixOS
@@ -1560,7 +1560,7 @@ configure_display() {
       mon_scales=("1.0")
       mon_x=("")
       mon_y=("")
-    elif command -v niri >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+    elif command -v umbriel >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
       while IFS=$'\t' read -r mon_name mon_mode mon_scale mon_pos_x mon_pos_y; do
         [[ -n "$mon_name" ]] || continue
         mon_names+=("$mon_name")
@@ -1569,17 +1569,22 @@ configure_display() {
         mon_x+=("$mon_pos_x")
         mon_y+=("$mon_pos_y")
       done < <(
-        niri msg --json outputs 2>/dev/null | jq -r '
-          to_entries[]
-          | .key as $name
-          | .value as $value
-          | ($value.modes[$value.current_mode] // $value.modes[0]) as $mode
+        umbriel outputs --json 2>/dev/null | jq -r '
+          .[]
+          | select(.enabled == true)
+          | . as $output
+          | (
+              ($output.modes | map(select(.current == true)) | first)
+              // ($output.modes | map(select(.preferred == true)) | first)
+              // $output.modes[0]
+              // empty
+            ) as $mode
           | [
-              $name,
-              "\($mode.width)x\($mode.height)@\($mode.refresh_rate / 1000)",
-              ($value.logical.scale // 1),
-              ($value.logical.x // ""),
-              ($value.logical.y // "")
+              $output.name,
+              "\($mode.width)x\($mode.height)@\($mode.refresh_mhz / 1000)",
+              ($output.scale // 1),
+              ($output.position.x // ""),
+              ($output.position.y // "")
             ]
           | @tsv
         ' || true
