@@ -8,16 +8,7 @@
       ...
     }:
     let
-      umbrielBase = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      # Add Alt+right-drag as an alternative interactive resize gesture while
-      # preserving the built-in Mod+right-drag behavior.
-      # This is a temporary workaround until Umbriel supports configurable gestures.
-      umbrielPackage = umbrielBase.overrideAttrs (old: {
-        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.patch ];
-        postPatch = (old.postPatch or "") + ''
-          patch -p1 < ${./alt-right-resize.patch}
-        '';
-      });
+      umbrielPackage = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
       umbrielPortal =
         inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-umbriel;
 
